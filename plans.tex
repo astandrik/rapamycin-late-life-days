@@ -1,0 +1,110 @@
+\page{Pairing and valuation of late days}\label{sec:plans}
+\begin{theorem}[Same entry information]\label{thm:plans}
+For the 16-year calibration and $H=150$ there exist two fixed plans,
+valid even under separate-dose matching, such that for \emph{every}
+calendar the two entry indicators and control score have the same
+joint distribution under both plans within each dose. Their
+double-entry contributions satisfy
+\[
+ K_-\le-\frac{50803}{24288},\qquad
+ K_+\ge\frac{13395025}{3788928}.
+\]
+The common mass of double entrants lies between $35/572$ and
+$3923/61776$. The signs refer to the aggregate under linear scoring. Both time conventions are allowed.
+\end{theorem}
+\begin{proof}
+Within a dose split each record into equal units on a common grid
+of size $n$, the least common multiple of the two arm sizes. Call an
+entry certain if the event is known and exceeds the latest cut in the
+bracket. A possible entry is either a removal or a fixed time above the
+earliest cut. Let $a,b$ be the possible counts on the two sides, and
+$c$ the certain control count. Set
+\[
+ j=\max(c,a+b-n).
+\]
+In all 18 comparisons $0<c\le j$ and at least $j$ active units are
+certain entrants. Select the $c$ certain controls and $j-c$ other possible
+control units in input order. Match them to the lowest $j$ certain active
+units for one plan, the highest $j$ for the other. The remaining $a-j$
+possible active units fit among the $n-b$ impossible controls.
+Only the active units certain to enter need to be permuted. The entry
+indicators on each control slot thus agree across plans for every
+calendar. No unselected control can contribute to $K$.
+
+Write $L(q),R(q)$ for the sums of active scores in the two chosen
+lists and $C(q)$ for the sum on the $c$ certain controls. Upper and
+lower bounds respectively are $(L-C)/n$ and $(R-C-150(j-c))/n$.
+An uncertain control paired to an active score $x$ contributes either
+zero or a value between $x-150$ and $x$. The bounds are affine between
+integer cuts. Checking their endpoints and averaging within years
+gives the following site sums over four years.
+\[
+ \begin{array}{lrrr}
+ &\mathrm{TJL}&\mathrm{UM}&\mathrm{UT}\\
+ \text{upper on }K_- &-287/96&-251723/24288&-142651/12144\\
+ \text{lower on }K_+ &289/48&131607/8096&3180655/157872 .
+ \end{array}
+\]
+Divide each row sum by 12. The mass bounds follow by averaging
+$c/n$ and $j/n$. The companion check reads the actual paired slots.
+\end{proof}
+
+\noindent For these two particular plans the masses are precisely
+$35/572+j/3456$, $j=0,\ldots,8$. Only four removed TJL 2009 controls
+can change joint entry. Their weights are $3,3,1,1$ units of $1/3456$.
+Their own age excludes their year. Early or late completions of those
+four can therefore realize every subset sum. This grid does not restrict
+other allowed pairings.
+
+\subpage{A check without optimizing over calendars}\label{sec:direct}
+Put $G_h=2U_h-D_h$, using the same age and pairs and a variable window
+$h$. For a single pair with scores $x,y$ and control entry flag $J$,
+any price $a\in[h/2,h]$ gives
+\begin{equation}\label{eq:single}
+ 2u-(x-y)\ \ge\
+ \underbrace{2\min(x,a)-x}_{f_a(x)}
+ +\underbrace{y-2J\max(y,a)}_{b_a(y,J)} .
+\end{equation}
+Here $u$ is the signed single-entry term for the pair. When both enter
+the difference between the two sides is $2(\max(y,a)-\min(x,a))$.
+The remaining cases follow directly by setting the non-entrant scores
+to zero. A missing active value costs at least zero and a missing
+control costs at least $-2a$.
+
+\topic{A twelve-number certificate}
+In chronological order, use the following multiples of $h/4$.
+\[
+ \begin{array}{c|rrrr}
+ &2005&2006&2009&2015\\ \hline
+ \mathrm{TJL}&4&2&2&4\\
+ \mathrm{UM}&4&4&4&4\\
+ \mathrm{UT}&2&3&4&3
+ \end{array}
+\]
+Sum the empirical right sides of \eqref{eq:single} at these prices.
+At an integer cut above the earliest cut, charge even fixed control
+events on the cut as tagged entrants. This covers a true threshold
+rounding up to the event. For the 16-year rule take independent minima
+over each age bracket. For the 13-year rule take a single minimum of
+the sum at each site. The standalone check \file{simple_bound.py}
+uses only the numerical ITP extract. The smallest certified margins
+per day across the integer widths indicated are
+\[
+ \begin{array}{c|cc}
+ \text{Reference years}&\text{Widths}& G_h/h\ \text{at least}\\ \hline
+ 16&1,\ldots,120&919339/151557120\\
+ 13&1,\ldots,150&1882667/1705017600 .
+ \end{array}
+\]
+
+\topic{Why the same bounds hold between integers}
+For $V$ uniform on $[0,1)$ put $Q=\lfloor q+V\rfloor$,
+$L=-\lfloor-h+V\rfloor$. Then $Q,L,Q+L$ each take adjacent integer
+values with means $q,h,q+h$. For fixed integer $T$ write the duration
+as $(T-q)_+-(T-q-h)_+$. Its expectation under this rounding is exact.
+The two price terms are concave in the duration and the price at fixed
+tags. Apply Jensen's inequality with $a$ proportional to $L$. The
+conservative tie charge only reduces the bound and both scores vanish
+for $L=0$. This proves the displayed inequalities for all positive real
+widths up to the respective limits.
+

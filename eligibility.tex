@@ -1,0 +1,54 @@
+\subpage{Changing who is scored}\label{sec:gate}
+The original contrast includes deaths and removals before the planned
+start of exposure. A reader might instead compare animals still under
+observation at a common age within each site and cohort. This changes
+the denominator and introduces selection. We conducted the following
+analysis after inspecting the primary results.
+
+Use 270 days for the two cohorts with nominal start at nine months
+and 600 days for the two starting at twenty months. These are proxies.
+Retain a row for scoring if its recorded event or removal day is strictly
+later. Leave the reference CDFs, including all originally enrolled
+controls, untouched. Of the original records, this rule sets aside 27
+events and two removals in the active groups, and 28 events and ten
+removals in the controls. The resulting sample comprises 803 active
+and 1,090 control records, including 70 and 76 removals respectively.
+
+We also allow each of the twelve proxy ages to vary independently by
+up to 30 days in either direction, using the same age for both sides and
+every dose in the cell. Only passing a recorded age can change the set
+scored. These choices generate 10,368 distinct sets of records.
+
+\begin{table}[ht]
+\tbl
+\caption{Conservative lower bounds for the retained records. Time
+bounds are in days. All entries are rounded down. Each row also holds
+with the full retained concurrent-control distribution required for each dose.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Completion & Eligibility age & $D$ & $2U-D$ & $U/D$\\
+\midrule
+Whole days & Nominal & 16.489 & 1.156 & 51.379\%\\
+Real times & Nominal & 16.489 & 0.973 & 51.161\%\\
+Whole days & Varying & 15.687 & 0.198 & 50.235\%\\
+Real times & Varying & 15.687 & 0.020 & 50.023\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent For each candidate age and cut, we recompute the control
+denominator and retain equal weights across doses, even when their
+sizes differ. Replicate active rows to a common dose size and let
+replicas of a removal choose times independently. This relaxes the
+minimum. Use the cell calculation of Section~\ref{sec:boxes} and only
+the pairwise cut exclusion of Section~\ref{sec:joint}. Thus reference
+removals need not be reconciled across every cell in this lower bound.
+Two search orders give the same minimum of this relaxation. Combining
+it with an upper bound on $D$ gives the last column. A discrete
+refinement in Section~\ref{sec:adjacent} improves the smallest margin.
+
+The smallest positive margin is narrow. This exercise says nothing
+about unobserved survival up to the planned start among animals lost
+earlier. It cannot establish a treatment effect in an identifiable
+population of comparable survivors.
+

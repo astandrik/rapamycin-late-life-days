@@ -1,0 +1,44 @@
+\subpage{A second exclusion pass}\label{sec:independent}
+Most numerical claims require both an attainable example and a search
+that rules out any strict improvement. The search is specific to this
+dataset. Theorem~\ref{thm:screen} proves that the exclusions are safe.
+It does not guarantee that the procedure always decides a proposed
+bound. To check the main exclusions we implemented a second enumeration
+in \file{independent.py}. It reads the records and the site targets.
+It imports neither the calendar code nor the layer formula.
+
+\topic{A different cell bound}
+Use the selection formulation in Section~\ref{sec:greedy} but drop the
+quota on selected control mass. In a box with specified entry tags,
+subtract the sum of the largest mass $s$ of the pooled entrant scores
+from $(1-r)\E X+r\E Y$ to lower-bound $U-rD$.
+Enumerate all active endpoint counts and shared control prefixes.
+The prefix exchange applies to these selections because holding the
+selected masses fixed again gives linear costs. Converting a missing
+non-entrant control to a cap entrant of weight $w$ increases the amount
+to be selected by $w$. The cap can itself fill the new slots, reducing
+the relaxed minimum by at least $(1-r)Hw$. This lower bound on the cost
+of non-entry lets us order entire zero-count profiles by their maximum
+possible improvement on the target.
+
+\topic{Accounting for every root}
+Two distinct cuts must pass the subset-sum test of
+Section~\ref{sec:adjacent}. Across twelve ratio targets, twelve count
+families and two strict tests, the Cartesian age products contain
+96,982,152 tuples with multiplicity. The first failed pair test
+accounts for 37,286,814 and a cost comparison for 59,661,529,
+counting all descendants whenever a prefix fails. The remaining
+33,809 have 138,065,632 zero-count profiles. The cost test excludes
+136,258,720, leaving 1,806,912. Of these, 6,169 require interval
+assignments.
+
+For real cuts that project together the second program enumerates
+every ordered partition into equal-time groups. Within a group a
+positive row from that group cannot count yet. Across groups sharing
+a code it can count after its own true cut, possibly at zero projected
+duration. This replaces sorting tied requirements. The auxiliary mass
+and rank bounds still apply with this order. All targets pass. Raising
+each ratio site target by one unit of the integer grid leaves a branch
+below the proposed bound in all twelve cases. The explicit or limiting
+examples are the evidence that those increases are impossible.
+

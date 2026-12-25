@@ -1,0 +1,62 @@
+\subpage{A finite attainment criterion}\label{sec:attainment}
+A real completion can change the entry indicator by an arbitrarily
+small shift. Taking limits of dates and then testing entry can therefore
+change the optimization problem. The following observation separates
+the infimum from attainment. The ordered simplex and ratio arguments
+are classical \cite{stanley,charnes}. Alur and Dill \cite{alur} use
+regions defined by integer parts and fractional order. Bouyer, Brinksma
+and Larsen \cite{bbl}, Sections 4--5 and Lemma 2 of the authors' version,
+give the prefix corners and integer closure reduction for affine ratios.
+Here the event tags and pairing vertex must also be tracked.
+
+\begin{theorem}[Tagged corners]\label{thm:corners}
+Suppose $M$ unknown dates lie in bounded closed intervals with integer
+endpoints. Other dates, the cap and any fixed cutoffs are integers.
+Learned ages are weighted order statistics of fixed lists with fixed
+nonnegative weights and a positive attainable mass requirement. Allow a
+fixed nonempty polytope of pairings with the prescribed record marginals.
+Any additional feasibility restrictions depend only on the vector of
+individual entry flags and do not restrict the pairings. Assume a feasible configuration and $D\ge d>0$ uniformly.
+
+Group calendars by integer parts, by which dates are integers and by
+the weak order of all nonzero fractional parts, including ties. Retain
+each group's entry tags on the closure of its fractional coordinates.
+The infimum of $U/D$ is the minimum among these tagged simplex corners
+and pairing vertices. It is attained precisely when one feasible group
+has at least one common pairing vertex attaining this value at all
+its corners. This vertex need not be unique.
+In that case dates on the grid of step $1/(M+1)$ suffice.
+\end{theorem}
+\begin{proof}
+In a group let the distinct positive fractions be
+$0<f_1<\cdots<f_m<1$. Every comparison between dates or dates translated
+by an integer is fixed, including equality. A threshold selects the same
+ordered record after ties are broken consistently. Entry tags and
+binding caps are fixed, so for a fixed pairing $U$ and $D$ are affine
+functions of $f$. For fixed dates the denominator is pairing-independent,
+so a pairing vertex is sufficient.
+
+By continuity the tagged extension still has $D\ge d$.
+The closed simplex has $m+1$ corners, consisting of a prefix of zeros
+and a suffix of ones. At an interior point each corner has positive
+barycentric weight. The ratio is the average of the tagged corner
+ratios with these weights multiplied by the corresponding positive
+denominators and normalized. Every corner can be approached inside its
+group. There are finitely many groups. Equality with the global infimum
+at an interior point therefore requires equality at every corner for
+that same vertex, and this condition suffices. Choose $f_j=j/(M+1)$.
+If $m=0$ there is just one corner. The grid supplies an attainment
+witness when one exists. It need not give an unattained infimum.
+\end{proof}
+
+\noindent In this application, 2,000 days suffices as a truncation for
+unknown dates at the main ages. All 90\% reference ages are bounded
+by known events and all score caps lie below that truncation.
+The next reduction avoids enumerating all fractional orders.
+
+For a two-pair example, take equally weighted $X$ values 1 and 2 and
+$Y$ values 0 and $u\in[0,1]$, with cutoff zero and cap two. If $u>0$,
+match it to 2. The smallest ratio is $1/(3-u)$, approaching $1/3$
+as $u$ decreases to zero. At $u=0$ both controls are out and the ratio
+is one. Discarding the tag changes the limiting problem.
+

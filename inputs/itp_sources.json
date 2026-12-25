@@ -1,0 +1,104 @@
+[
+  {
+    "file": "C2004.xlsx",
+    "year": 2004,
+    "url": "https://phenome.jax.org/getcurationfile?id=834&mode=download",
+    "sha256": "4e8d309f146a59c2c6bc03d68b8bf08e01ee789130047aff24b153aaa1bab948"
+  },
+  {
+    "file": "C2005.xlsx",
+    "year": 2005,
+    "url": "https://phenome.jax.org/getcurationfile?id=829&mode=download",
+    "sha256": "0b17afe4bf172d1fb08dbe382f8f6abdddd2b6172ae5d1cf4b5678415cc1c019"
+  },
+  {
+    "file": "C2006.xlsx",
+    "year": 2006,
+    "url": "https://phenome.jax.org/getcurationfile?id=823&mode=download",
+    "sha256": "1cac070f8d8c1ad92602bb929ab2f91f75a247fafc76c42067c660306836cd07"
+  },
+  {
+    "file": "C2007.xlsx",
+    "year": 2007,
+    "url": "https://phenome.jax.org/getcurationfile?id=804&mode=download",
+    "sha256": "7f58576df8966197c49f61aedd8c812305e5a632dfe5416d1ac93275153f6f4d"
+  },
+  {
+    "file": "C2009.xlsx",
+    "year": 2009,
+    "url": "https://phenome.jax.org/getcurationfile?id=798&mode=download",
+    "sha256": "3e542f236b915bc1b312c8698309193abf39497b5c57c5c81eb5d06708ec5d20"
+  },
+  {
+    "file": "C2010.xlsx",
+    "year": 2010,
+    "url": "https://phenome.jax.org/getcurationfile?id=793&mode=download",
+    "sha256": "8e273204a62c12c3f70b8b990e52ca4352f5d737977ff4bd9ec19b84c41c75de"
+  },
+  {
+    "file": "C2011.xlsx",
+    "year": 2011,
+    "url": "https://phenome.jax.org/getcurationfile?id=787&mode=download",
+    "sha256": "509a0c1a30f92ba6f590ec7d669df9b88c44f47692164a7f24e8c83efa4e47e1"
+  },
+  {
+    "file": "C2012.xlsx",
+    "year": 2012,
+    "url": "https://phenome.jax.org/getcurationfile?id=768&mode=download",
+    "sha256": "87a805da0eb9da9d9bea6ecc3e83a689d422e145abeecbfda5d37f99326a3ef4"
+  },
+  {
+    "file": "C2013.xlsx",
+    "year": 2013,
+    "url": "https://phenome.jax.org/getcurationfile?id=762&mode=download",
+    "sha256": "e998a849596e53c895c00ca2fb3c85968250767529f1ab23ac56360551da0d57"
+  },
+  {
+    "file": "C2014.xlsx",
+    "year": 2014,
+    "url": "https://phenome.jax.org/getcurationfile?id=782&mode=download",
+    "sha256": "baaf03bfee266d3fbffc21ae7cb38510ebed8e73042b3d88719d7b424ed42d05"
+  },
+  {
+    "file": "C2015.xlsx",
+    "year": 2015,
+    "url": "https://phenome.jax.org/getcurationfile?id=748&mode=download",
+    "sha256": "bc0e6f119e950cf35ac67e60cad1df4207cabf7028328840bbe5a54b13e4080a"
+  },
+  {
+    "file": "C2016.xlsx",
+    "year": 2016,
+    "url": "https://phenome.jax.org/getcurationfile?id=754&mode=download",
+    "sha256": "8c23eb208a1c4dd46b6ce9cee788796a25a2844cbee62e72a7693198cda330df"
+  },
+  {
+    "file": "C2017.xlsx",
+    "year": 2017,
+    "url": "https://phenome.jax.org/getcurationfile?id=737&mode=download",
+    "sha256": "1f1ab41e6497c92bc926ee9ba63f617a239549745ecd2ceede7932fdbf36dc1f"
+  },
+  {
+    "file": "C2018.xlsx",
+    "year": 2018,
+    "url": "https://phenome.jax.org/getcurationfile?id=558&mode=download",
+    "sha256": "7f57e5430efea9067f1782a4b8cbdcb752243e3f314f09d8596a7df044314a2d"
+  },
+  {
+    "file": "C2019.xlsx",
+    "year": 2019,
+    "url": "https://phenome.jax.org/getcurationfile?id=573&mode=download",
+    "sha256": "c3047b7c545460e7e3c98213770c42e7d0ade1ed16f492cc9c7405a7b4d1b798"
+  },
+  {
+    "file": "C2020.xlsx",
+    "year": 2020,
+    "url": "https://phenome.jax.org/getcurationfile?id=707&mode=download",
+    "sha256": "7b97cd4cd238e8feb18a996ba80f7112fb7e574c3db4204216efcae469e15603"
+  },
+  {
+    "file": "C2021.xlsx",
+    "year": 2021,
+    "url": "https://phenome.jax.org/getcurationfile?id=772&mode=download",
+    "sha256": "c7b446f23129ff8e14410fb1e5bd626d40171ce4debccbe613a04ebf1b758169"
+  }
+]

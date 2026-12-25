@@ -1,0 +1,201 @@
+\clearpage
+\newgeometry{textwidth=5.86in,top=.9in,bottom=.9in,headheight=15pt,headsep=14pt}
+\setcounter{page}{1}
+\renewcommand{\thepage}{S\arabic{page}}
+\fancyhead[R]{\small\sffamily\color{slate}Supplement G1}
+\fancyfoot[C]{}
+\fancyfoot[L]{\small\sffamily\color{slate}Anton Standrik}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage\ of S3}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\heading}[1]{\noindent{\sffamily\bfseries\fontsize{18}{21}\selectfont\color{ink}#1\par}\medskip\noindent\ignorespaces}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\phantomsection\label{sec:power}
+\pdfbookmark[1]{Supplement G1. How much weight should later days receive?}{power-g1}
+
+\noindent{\sffamily\small\color{teal}\bfseries VERIFICATION SUPPLEMENT G1}
+\hfill{\sffamily\small\color{slate}25 December 2026}\par\smallskip
+\heading{How much weight should later days receive?}
+The main paper lets a common concave score vary. Here we fix the score
+before considering missing dates or pairings. When does the signed
+contribution of pairs with only one entrant necessarily exceed half of
+the mean gain?
+
+\topic{Scope and finding}
+Use the original 12 equally weighted site--year comparisons of female
+mice assigned to continuous rapamycin or control. The other 16 control
+cohorts at the same site set the age at 90\% mortality. Let $X,Y$ be
+the days lived in the next 150 days, zero for animals that did not enter.
+For any common finite nondecreasing concave $g$ with $g(0)=0<g(150)$,
+write
+\[
+ D_g=\mathbb E[g(X)-g(Y)],\quad
+ U_g=\mathbb E[g(X)\mathbf1_{Y=0}-g(Y)\mathbf1_{X=0}],\quad
+ G_g=2U_g-D_g .
+\]
+For $g(t)=t^p$, the following conclusions hold under both dose rules
+and with either whole or fractional missing dates.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Exponent & Conclusion for this data extract\\
+\midrule
+$0<p\le0.8$ & All allowed calendars and pairings have $U_g/D_g>50.09\%$.\\
+$0.8<p<0.9386$ & The two bounds here do not decide this entire interval.\\
+$0.9386\le p\le1$ & One fixed whole-day example has $U_g/D_g<50\%$ throughout.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent For example, at $p=1/2$ the guaranteed lower bound exceeds
+$53.8\%$. The example has its own unique crossing. We do not claim a
+unique or sharp transition for the minimum over all configurations.
+
+\topic{A four-point lower bound}
+Put $\epsilon=2523919/8525088000$. The certificate on the next two pages gives
+\[
+ G_g\ \ge\ \frac{4g(15)+5g(35)+6g(65)+4g(95)-8g(150)}{100}
+              +\epsilon g(150).
+\]
+At the four indicated durations, $(t/150)^{4/5}$ has respective lower
+bounds $0.1584$, $0.3121$, $0.5122$ and $0.6939$ by comparison of fifth powers.
+They hold for every smaller positive exponent. Hence
+$G_g/g(150)\ge0.000429+\epsilon$. For $p\le1/2$, the corresponding
+bounds $0.3162$, $0.4830$, $0.6582$ and $0.7958$ give $0.028122+\epsilon$.
+Apply $U_g/D_g=1/2+G_g/(2D_g)$ and the positive bounds on page S2.
+
+\topic{Interpretation}
+The four durations and weights were chosen after examining these data.
+The score expresses a mathematical preference for earlier days in the
+window. It measures neither the quality of those days nor a biological
+process. The ratio describes a signed allocation of the mean contrast.
+It cannot tell us which mice benefited.
+
+\clearpage
+\heading{Checking the bound from the extract}
+For the cap score $g_h(x)=\min(x,h)$, $0\le h\le150$, write $G_h,D_h$
+and let $R(h)$ be the four-point expression on page S1 without the
+$\epsilon$ term. We prove $G_h\ge R(h)+\epsilon h$.
+Use the bracket $[\ell,u]$ of each cut obtained by counting removals
+at their recorded times or omitting their event mass, with the original
+denominators. Minimizing independently over these brackets relaxes all
+cross-year restrictions on the dates.
+
+\topic{Integer cuts and widths}
+At an integer cut $q$ let $x,y$ denote capped scores and $J$ the control
+entry flag. For $h/2\le a\le h$, a lower bound on the contribution to
+$G_h$ of one pair is
+\[
+ (2\min(x,a)-x)+(y-2J\max(y,a)).
+\]
+This follows by the four flag cases in the main paper, \eqref{eq:single}. Use $0$ and
+$-2a$ for missing active and control records. Charge known controls
+with time $q>\ell$ as entrants at a tie. These conservative terms use
+only the two marginals. They apply also to separate doses because the
+three dose arms have equal size within site and each uses the full
+control distribution.
+
+The script selects a feasible price at each grid point. It takes the
+first weighted order statistic reaching mass one among the active
+durations and charged control durations, giving missing records zero
+duration and using the original arm denominators. It clips this price
+to $[h/2,h]$. No optimality is needed. Average the 12 cell minima to
+obtain $L_h$. Of 150 checks, the smallest $(L_h-R(h))/h$ is $\epsilon$
+at 150. Selected values below are rounded.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{rrrr@{\qquad\quad}rrrr}
+\toprule
+$h$&$L_h$&$R(h)$&Gap&$h$&$L_h$&$R(h)$&Gap\\
+\midrule
+1&0.127249&0.110&0.017249&95&2.510480&2.450&0.060480\\
+15&1.696692&1.650&0.046692&120&0.771303&0.450&0.321303\\
+35&3.091984&3.050&0.041984&139&$-0.895528$&$-1.070$&0.174472\\
+65&3.700111&3.650&0.050111&150&$-1.905591$&$-1.950$&0.044409\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Fractional cuts and widths}
+For uniform $V$ on $[0,1)$ set $Q=\lfloor q+V\rfloor$ and
+$H=-\lfloor-h+V\rfloor$. Each of $Q,H,Q+H$ rounds its mean to adjacent
+integers. The duration of an integer event $T$ is
+$(T-q)_+-(T-q-h)_+$, so its rounded mean is exact. Use the feasible
+price $\bar a=\mathbb E[a_{Q,H}]\in[h/2,h]$, with $a_{Q,0}=0$.
+First keep the true entry flags. Joint concavity in score and price
+and Jensen's inequality bound each term below by its rounded mean.
+Then charge extra control ties, which can only reduce this bound.
+A true entrant rounding to a tie has $T=Q>\ell$, so is always charged.
+The result is at least $R(h)+\epsilon h$ by affinity of $R$ on each
+unit interval. At zero both sides vanish.
+
+\topic{Positive denominator}
+Giving missing active records zero and missing controls the cap bounds
+$D_h$ from below. Interchanging those choices bounds it from above.
+The same independent brackets and rounding give, for $h>0$,
+\[
+ \frac{79438867}{852508800}\le\frac{D_h}{h}
+     \le\frac{4210511}{11366784}.
+\]
+\clearpage
+\heading{A fixed pairing that reverses the sign}
+\topic{Completion of the lower-bound proof}
+For each calendar add the four interior anchors, zero and 150 to the
+finite support of durations. Use the successive drops in the secant slopes
+of $g$ on this set, with final slope zero, to write $g$ there as
+$\sum_h w_h g_h$, $w_h\ge0$. This includes a possible jump at zero.
+Keep the pairing and flags fixed throughout. Since
+$\sum_h w_h h=g(150)$, summation proves the four-point inequality
+and the same bounds for $D_g/g(150)$.
+
+\topic{The example}
+Use the control calendar in \code{inputs/stratified.csv}. Assign the
+first three removed low-dose TJL 2009 records, in extract order, day
+1600 and the remaining removed active records their recorded day.
+Recompute all 12 thresholds. In each dose stratum split into
+$n$ equal slots, the least common multiple of the two arm sizes. Sort
+the positive active scores $a_i$ downwards and positive control scores
+$b_i$ upwards. If their lengths are $A,B$, match the first
+$\max(A+B-n,\#\{i\le\min(A,B):a_i>b_i\})$ entries together.
+Pair all other positive slots to zeros, then zeros to zeros. This gives
+10,448 slots in 18 strata, with the required marginals even under the
+separate-dose rule. Equal dose weights also make it a pooled plan.
+
+\topic{Why there is just one reversal for this plan}
+Collecting the signed slot weights gives
+$G(p)=\sum_{t=1}^{150}c_t t^p$ for the power score. Put $C_j=\sum_{t\ge j}c_t$.
+The smallest $C_j$ through day 63 is $3599/11366784$. The largest
+from day 64 is $-16589/5683392$. Thus
+\[
+ G(p)=\sum_{j=1}^{150} C_j \big[j^p-(j-1)^p\big].
+\]
+For $q>p>0$, the increments of $t^q$ divided by those of $t^p$
+over $[j-1,j]$ are strictly increasing in $j$. This is the weighted
+mean of $(q/p)t^{q-p}$ with weight $p t^{p-1}$. Choose $r$ strictly
+between the ratios at 63 and 64. Then $G(q)<r G(p)$ by the two
+signs of $C_j$. Once $G(p)\le0$ all later exponents have negative gap.
+
+\topic{Bracketing the reversal}
+The checker encloses each $t^p$ in an interval of radius $10^{-8}$.
+For $p=a/b$ it compares the $b$th powers of the proposed rational
+endpoints to the integer $t^a$. Summing with the signs of $c_t$ gives
+\[
+ 0.000815<G(0.9385)<0.000816,\qquad
+ -0.000140<G(0.9386)<-0.000139.
+\]
+Continuity and the sign comparison prove the unique crossing for this plan.
+At $p=0.9386$ its ratio is approximately $49.9995633\%$. Rounding
+to two decimals would conceal the reversal. A second check uses
+successive integer square roots to enclose the binary power expansion
+and narrows the crossing to $(0.9385853953,0.9385853954)$.
+
+\medskip\noindent{\small\color{slate}In \code{verification/} run \code{power.py},
+\code{power_witness.py} and \code{power_bracket.py}. The
+\hyperref[sec:ai]{data, author and AI disclosures in the main paper}
+apply to this supplement as well.}

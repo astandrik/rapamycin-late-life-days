@@ -1,0 +1,42 @@
+\subpage{Author contributions, software and AI use}\label{sec:ai}
+\topic{Author}
+\href{https://orcid.org/0009-0004-3091-4951}{Anton Standrik}
+posed the research question and directed the investigation. He
+checked the proofs, results, code and figures for the article and
+its verification supplement and takes responsibility for both.
+
+\topic{Artificial intelligence}
+OpenAI GPT-6 in Codex contributed substantially to formulating the
+mathematical questions, deriving and checking the proofs, searching
+the literature, analyzing the data and interpreting the results.
+It wrote the analysis and verification programs, formalized selected
+lemmas in Lean, produced the figures from computed results, and
+drafted and revised the manuscript, supplement and release materials.
+
+GPT-6.3 Astra in OpenResearch worked on the underlying research
+questions and checked the mathematics, prior work and calculations.
+One conversation initially received numerical extracts without the
+proposed answers. A separate AI reviewer first read only the manuscript
+and then examined the code, data and proof materials. Its contributions
+included a two-window argument for concave scores, counterexamples
+prompting tighter hypotheses for Theorem~\ref{thm:span}, independent
+checks of the numerical bounds and verification of the power-score
+example. The calculations were also checked locally. These AI reviews
+do not constitute independent human peer review.
+
+\topic{Data and reproducibility}
+This secondary analysis uses the published
+\href{https://phenome.jax.org/projects/ITP1}{Mouse Phenome Database ITP1}
+cohorts from the NIA Interventions Testing Program and the
+supplementary lifespan tables of Baghdadi et al.~\cite{bag}.
+No new experiments were performed. Hypothetical event dates,
+mathematical pairings and small counterexamples test the sensitivity
+of the conclusions. They are not additional observations.
+
+The \href{https://github.com/astandrik/rapamycin-late-life-days/releases/tag/v1.0.0}{version 1.0.0 release}
+provides instructions for reconstructing the two analysis inputs from
+18 public workbooks. Each source and each generated input is checked
+against a recorded digest. The release includes the numerical tables,
+programs for the figures and a separate check of \hyperref[sec:power]{Supplement G1}.
+The comparisons with the 2009 publication are specific to the cited
+workbook version.

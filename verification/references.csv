@@ -1,0 +1,46 @@
+key,url,title,check
+itp,https://phenome.jax.org/projects/ITP1,ITP1 data portal,Official study portal or repository page checked
+harrison,https://doi.org/10.1038/nature08221,Rapamycin fed late in life extends lifespan in genetically heterogeneous mice,DOI and title checked against Crossref
+miller11,https://doi.org/10.1093/gerona/glq178,"Rapamycin, But Not Resveratrol or Simvastatin, Extends Life Span of Genetically Heterogeneous Mice",DOI and title checked against Crossref
+miller14,https://doi.org/10.1111/acel.12194,Rapamycin-mediated lifespan increase in mice is dose and sex dependent and metabolically distinct from dietary restriction,DOI and title checked against Crossref
+strong,https://doi.org/10.1111/acel.13269,Rapamycin-mediated mouse lifespan extension: Late-life dosage regimes with sex-specific effects,DOI and title checked against Crossref
+bag,https://doi.org/10.1016/j.molmet.2024.101902,Intermittent rapamycin feeding recapitulates some effects of continuous treatment while maintaining lifespan extension,DOI and title checked against Crossref
+kor,https://doi.org/10.1007/s11357-026-02201-2,"Astaxanthin, meclizine, mitoglitazone, pioglitazone, alpha-ketoglutarate, mifepristone, methotrexate, and atorvastatin-telmisartan do not increase lifespan in UM-HET3 mice",DOI and title checked against Crossref
+maeyens,https://doi.org/10.64898/2026.10.21.760720,A prediction-interval framework for identifying outlier control cohorts in lifespan studies,DOI and title checked against Crossref
+bouvet,https://doi.org/10.64898/2026.11.10.765234,"Body weight modifies the efficacy of lifespan-extending interventions in
+                  ad libitum
+                  -fed mice",DOI and title checked against Crossref
+wang,https://doi.org/10.1016/j.mad.2004.07.003,"Statistical methods for testing effects on ""maximum lifespan""",DOI and title checked against Crossref
+gao,https://doi.org/10.1186/1471-2288-8-49,Testing for differences in distribution tails to test for differences in 'maximum' lifespan,DOI and title checked against Crossref
+tep,https://doi.org/10.1038/s41467-025-65158-4,"Deciphering the timing and impact of life-extending interventions: temporal efficacy profiler distinguishes early, midlife, and senescence phase efficacies",DOI and title checked against Crossref
+wmst,https://doi.org/10.1002/sim.9138,Window mean survival time,DOI and title checked against Crossref
+staub,https://doi.org/10.1162/rest_a_00350,A Causal Interpretation of Extensive and Intensive Margin Effects in Generalized Tobit Models,DOI and title checked against Crossref
+hm,https://doi.org/10.1515/jci-2019-0035,Identification and Estimation of Intensive Margin Effects by Difference-in-Difference Methods,DOI and title checked against Crossref
+zr,https://doi.org/10.3102/10769986028004353,Estimation of causal effects via principal stratification when some outcomes are truncated by “death”,DOI and title checked against Crossref
+imai,https://doi.org/10.1016/j.spl.2007.05.015,"Sharp bounds on the causal effects in randomized experiments with ""truncation-by-death""",DOI and title checked against Crossref
+lee,https://doi.org/10.1111/j.1467-937x.2009.00536.x,"Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects",DOI and title checked against Crossref
+vrw,https://doi.org/10.1016/j.jeconom.2017.11.012,Bounds on treatment effects on transitions,DOI and title checked against Crossref
+ccy,https://arxiv.org/abs/2403.13398,A unified framework for bounding causal effects on the always-survivor and other populations,Official study portal or repository page checked
+semenova,https://arxiv.org/abs/2612.38350,Efficient Estimation of Sharp Bounds in a Class of Potential Outcomes Models,Official study portal or repository page checked
+sirt,https://www.alphaxiv.org/abs/2612.sirt6-survival-selection,Can survival selection explain the SIRT6 lifespan gap in mice?,Official study portal or repository page checked
+gq,https://proceedings.mlr.press/v258/gao25b.html,Bridging Multiple Worlds. Multi-marginal optimal transport for causal partial-identification problem,Official study portal or repository page checked
+jls,https://arxiv.org/abs/2310.08115,Model-agnostic covariate-assisted inference on partially identified causal effects,Official study portal or repository page checked
+pet,https://doi.org/10.1073/pnas.73.1.11,Bounds for a joint distribution function with fixed sub-distribution functions. Application to competing risks,DOI and title checked against Crossref
+lr,https://doi.org/10.1002/sim.6197,Sensitivity analysis for a partially missing binary outcome in a two-arm randomized clinical trial,DOI and title checked against Crossref
+lip,https://doi.org/10.1002/pst.1738,Sensitivity to censored-at-random assumption in the analysis of time-to-event endpoints,DOI and title checked against Crossref
+frits,https://doi.org/10.1016/j.jclinepi.2026.112622,Integrating Fragility Index and Tipping Point Analysis to Assess Robustness in Trials with Survival Data,DOI and title checked against Crossref
+stanley,https://doi.org/10.1007/BF02187680,Two poset polytopes,DOI and title checked against Crossref
+charnes,https://doi.org/10.1002/nav.3800090303,Programming with linear fractional functionals,DOI and title checked against Crossref
+alur,https://doi.org/10.1016/0304-3975(94)90010-8,A theory of timed automata,DOI and title checked against Crossref
+bbl,https://doi.org/10.1007/s10703-007-0043-4,Optimal infinite scheduling for multi-priced timed automata,DOI and title checked against Crossref
+bet,https://doi.org/10.1093/jrsssb/qkad009,Estimating means of bounded random variables by betting,DOI and title checked against Crossref
+janson,https://doi.org/10.1002/rsa.20008,Large deviations for sums of partly dependent random variables,DOI and title checked against Crossref
+arrive,https://arriveguidelines.org/arrive-guidelines/study-design/1b/explanation,"Study design, item 1b. Experimental unit",Official study portal or repository page checked
+heiler,https://doi.org/10.1016/j.jeconom.2026.106344,Treatment evaluation at the intensive and extensive margins,DOI and title checked against Crossref
+edmonds,https://doi.org/10.1007/3-540-36478-1_2,"Submodular functions, matroids, and certain polyhedra",DOI and title checked against Crossref
+bach,https://doi.org/10.1561/2200000039,Learning with submodular functions: a convex optimization perspective,DOI and title checked against Crossref
+digital,https://doi.org/10.1007/3-540-55719-9_103,What good are digital clocks?,DOI and title checked against Crossref
+knps,https://doi.org/10.1007/s10703-006-0005-2,Performance analysis of probabilistic timed automata using digital clocks,DOI and title checked against Crossref
+ssd,https://doi.org/10.1137/S1052623402420528,Optimization with stochastic dominance constraints,DOI and title checked against Crossref
+pelekis,https://doi.org/10.1016/j.indag.2016.11.017,"H\""older-type inequalities and their applications to concentration and correlation bounds",DOI and title checked against Crossref
+bbl-author,https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/BBL-FMSD04.pdf,"Bouyer et al., author's manuscript","Checked sections 4 and 5, especially Lemma 2"

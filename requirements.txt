@@ -1,0 +1,7 @@
+# Reader for the hash-pinned source workbooks
+openpyxl==3.1.5
+# Optional transport and negative tests
+numpy==2.4.6
+scipy==1.17.1
+# Optional figures
+matplotlib==3.11.2

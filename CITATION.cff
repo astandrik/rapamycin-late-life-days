@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite this software version for the calculations and Lean proofs. Cite the preprint for the analysis and Supplement G1."
+type: software
+title: "Rapamycin and late-life days in mice — analysis software and Lean proofs"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-25"
+repository-code: "https://github.com/astandrik/rapamycin-late-life-days"
+license: MIT
+keywords:
+  - rapamycin
+  - mouse lifespan
+  - survival analysis
+  - partial identification
+  - sensitivity analysis
+  - Lean 4

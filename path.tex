@@ -1,0 +1,50 @@
+\subpage{Verifying the window-length calculation}\label{sec:path}
+For both calibrations we checked strictly positive lower bounds on $D$
+at every integer width from 1 to 300 by scanning the independent age
+brackets, as in Section~\ref{sec:days-proof}. For $2U-D$ we use
+Sections~\ref{sec:boxes}--\ref{sec:real}. To evaluate many widths at once
+fix a cut, a dose, and the number of missing control entrants taking
+their smallest value. All others take the cap. Let $u$ be one active
+row mass, and write
+\[
+ v_t=-B_t-\max(A_t^0-s,p^0-1),\qquad
+ j=\#\{t<H:v_t<ku\}.
+\]
+The $v_t$ are nondecreasing. For $k$ active removals placed at the cap,
+the sum of the layer contributions to $2U-D$ is
+\[
+ -\sum_{t<H}(A_t^0+B_t)-2\sum_{t<j}v_t+(2j-H)ku .
+\]
+Indeed the positive part at a layer is $(ku-v_t)_+$.
+Use prefix sums, then test the two neighboring counts from
+Section~\ref{sec:boxes}. Take the minimum over control prefixes.
+All missing controls can be treated as entrants in the independent
+boxes, by the monotonicity at unit or tagged zero floors.
+
+\topic{Other sixteen reference years}
+For pooled doses the independent boxes suffice through day 131 on
+whole days and 129 on real times. Apply the common-calendar recursion
+to the next nine widths on each grid. At the last forced width the
+pooled lower bound on $2U-D$ exceeds $0.028$ and $0.053$ days,
+respectively. A terminal box below a proposed site target still supplies
+a lower value. Taking the smallest of these and the target gives a
+valid site bound. Separate doses inherit all pooled guarantees and
+require one additional search per grid.
+
+To check failure, take the corresponding ratio example, extend all
+very late controls to day 2,000, and put the fifth UT 2005 removal at
+day 1,095 (1,094.999 for real times). For real times use the
+$\epsilon=1/1000$ limiting template. Put all missing active records
+early except in separate doses, where two (one for real times) low-dose
+TJL 2009 records take day 2,000. The ranked pairing at 300 days works
+at every shorter cap by Theorem~\ref{thm:layer}.
+
+\topic{Thirteen separate years}
+Enumerate one cut per site and minimize the four score costs jointly
+at this cut. Each reference age in its bracket is feasible by putting
+every removed reference time at the maximum of its last day and that
+age. For real times use limiting cuts and tagged entrants in the lower
+bound. Actual examples in \file{reference_examples.csv} use offsets
+of 0.001 day where needed. The program checks all subsequent widths
+directly with these same dates.
+

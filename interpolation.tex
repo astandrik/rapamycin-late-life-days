@@ -1,0 +1,138 @@
+\subpage{Consequences and an independent bridge}\label{sec:bridge}
+\noindent\emph{Consequences of Theorem~\ref{thm:concave}.}
+Use $b=0$ at the sharp ratio for the full set of calendars.
+The upper bound on $D_g$ in Section~\ref{sec:increment} gives the
+reported coefficient. Concavity makes
+$\Delta_g\ge0$, with equality only for a linear function on the whole
+interval. A fixed nonlinear scale therefore has a uniform positive
+gap. At the linear scale the whole-day minima are attained and the
+real infima are approached but unattainable.
+
+For any of the count exclusions use $r=1/2$ and its strictly positive
+lower bound $b$ on $G_{150}$. The two terms on the right of
+\eqref{eq:transfer} cannot both vanish. Thus every calendar excluded
+by the count condition is excluded for every such $g$. The linear
+examples still attain the counts. A fixed nonlinear scale need not
+admit an exception at those counts.
+
+\begin{theorem}[Adjacent widths]\label{thm:span}
+Consider a nonempty finite-record model. Fixed events, external cuts
+and lower bounds on missing dates are integers. Each unknown date
+varies freely above or at its lower bound and belongs to one block.
+That block contains the record's own scoring cut, if any, every cut
+whose reference list includes its date, and every cut used to test
+entry of that record. A learned cut is a weighted order
+statistic of a fixed list of dates with fixed nonnegative weights and
+a positive attainable level. A record scores at most at one distinct
+cut. Some records serve only for calibration.
+
+The pairing set has fixed record marginals. Additional eligibility
+constraints may depend only on the individual flags $T>q$.
+Fix a uniformly bounded array of coefficients determined solely by
+the pairing and these flags. Let $F(h)$ be the infimum over calendars
+and pairings of the sum of the durations at width $h$ times those
+coefficients. If the cuts in each block have span at most the
+nonnegative integer $m$ for every feasible calendar, then $F$ is
+concave on $[m,m+1]$.
+\end{theorem}
+
+\noindent The proof varies the times together. Its coordinates are
+related to the fractional clock regions in \cite{alur,bbl} and
+digitization in \cite{digital,knps}. The span assumption prevents
+an early hidden event from hitting a new cap while moving other cuts.
+
+\topic{Why a fixed cut must be integral here}
+Take just one pair of fixed ages 2 and 1, with an external cut at
+$1/2$. Both enter. For $1\le h\le2$, $G_h=1/2-\min(h,3/2)$.
+At the middle width this is $-1$, below the chord value $-3/4$,
+despite zero cut span. This explains the restriction on fixed inputs.
+It is satisfied in the study.
+
+\subpage{Proof by moving fractional parts}\label{sec:move}
+\begin{proof}[Proof of Theorem~\ref{thm:span}]
+Choose $m<h_0<h<h_1<m+1$ with
+$h=(1-\lambda)h_0+\lambda h_1$. Write $\theta=h-m$ and
+$\theta_j=h_j-m$. For $j=0,1$, let $\phi_j$ be linear on either side
+of $1-\theta$ in the unit interval, fixing 0 and 1 and sending
+$1-\theta$ to $1-\theta_j$. Extend by
+$\phi_j(t+k)=\phi_j(t)+k$ for integers $k$.
+These maps are strictly increasing. Interpolation at the three
+knots gives
+\[
+ (1-\lambda)\phi_0(t)+\lambda\phi_1(t)=t,\qquad
+ \phi_j(T-h)=T-h_j\quad(T\text{ integral}).
+\]
+
+Fix an admissible pairing and calendar. In a block with last cut $v$,
+apply the map to all dates at or before $v$. Fixed dates remain
+unchanged. Keep every unknown date after $v$ strictly later than
+$v_j=\phi_j(v)$ in the new block. Each learned cut is now
+$\phi_j(q)$, since all comparisons needed through the last cut,
+including ties there, are preserved. The order among dates later than
+the last cut is immaterial. Individual entry flags are unchanged.
+
+A fixed integer event stays in the same clipping regime because the
+maps preserve the comparisons of $q$ with $T$ and $T-h$.
+An early missing event that enters satisfies $q<T\le q+m$.
+The maps preserve these inequalities with the integer translation
+$m$. Its transformed duration is simply $\phi_j(T)-\phi_j(q)$.
+Thus the two durations average back to the original one.
+
+For a late missing event combine its incidences into one coefficient.
+If the coefficient is negative, take a sufficiently late date to reach
+the respective cap. The average duration can only increase. Otherwise
+take $\max(c,v_j+\epsilon)$ where $c$ is its integral lower bound.
+As $\epsilon$ tends to zero the limiting dates equal
+$\phi_j(\max(c,v))$. Use the early-event argument if $c\le v$
+and the fixed-event argument if $c>v$. The averaged limiting duration
+is no greater than the original. A reference-only late record can
+stay arbitrarily late. No late tie irrelevant to entry or calibration
+has to be restored.
+
+The original cost is at least the weighted sum of the two limiting
+costs, hence at least $(1-\lambda)F(h_0)+\lambda F(h_1)$.
+Take the infimum at $h$. The cost functions have a uniform Lipschitz
+constant in width and the feasible set is fixed, so their infimum
+is continuous. This includes the integer endpoints.
+\end{proof}
+
+\subpage{Where integer widths alone can fail}\label{sec:failure}
+Here is a family showing why a width condition deserves attention.
+For each integer $m\ge1$ consider five comparisons with relative
+weights $10,10,1,3,1/4$. In the first two, each age is the 90th
+percentile of the \emph{other} control group. Both active outcomes are
+zero. With one unknown time $u\ge m$, the two control lists are
+\[
+ (0,0,0,0,0,0,0,0,u,m+1),\qquad
+ (0,0,0,0,0,0,0,0,0,2m+1).
+\]
+The ages are 0 and $\min(u,m+1)$. In the last three comparisons the
+age is fixed at zero, with deterministic active and control pairs
+$(2m+1,m)$, $(2m+1,0)$ and $(1,0)$. All dates can be shifted by a
+common constant if positive ages are desired.
+
+For $m\le h\le m+1$ set
+\[
+ J=\min(u,h)+\min(2m+1-\min(u,m+1),h).
+\]
+Before normalizing the weights, $G_h=h+m+1/4-J$ and
+$D_h=3h-m+1/4-J>0$. The largest $J$ is $\min(2h,2m+1)$, achieved
+by $u=m+1/2$. Thus the smallest $G_h$ at either integer endpoint is
+$+1/4$, while at the midpoint it is $-1/4$. The cut range can reach
+$m+1$. Failure is possible if the span condition is relaxed by even
+one day in this general class.
+
+\topic{Application to the study}
+The greatest span allowed by the site brackets is 75 days. For real
+completions, Theorem~\ref{thm:span} fills gaps between the certified
+integer widths from 120 onward. For whole days the cost at fixed dates
+is already affine between successive integer widths. The checks in
+\file{concave.py} reapply the day-150 site inequalities at the 38
+grid, dose and width combinations from first possible exception through
+149, with a strict ratio margin at UM. This provides a second route
+to the sign and count conclusions, separate from the quantitative
+chord argument. The short-width certificate covers $0<h\le120$.
+Consequently a majority is guaranteed even for all common concave
+valuations through the last forced integer cap in Table~\ref{tab:window}.
+At the next integer cap the linear score admits an exception.
+

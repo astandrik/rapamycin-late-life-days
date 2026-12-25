@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=5.75in,top=.90in,bottom=.94in,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{163549}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{slate}{HTML}{536977}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={Where do the extra late-life days accrue in mice assigned to rapamycin?},
+ pdfauthor={Anton Standrik},
+ pdfsubject={Shared reference ages, censoring and sharp sensitivity bounds}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Rapamycin and late-life survival in mice}
+\fancyhead[R]{\small\sffamily\color{slate}Preprint}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\tbl}{\centering\small\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{5pt}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textrm{#1}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\color{teal}\bfseries #1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.65pt}
+\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{11pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=9000 \widowpenalty=9000
+\raggedbottom
+\makeatletter\let\inputtable\@@input\makeatother
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\bfseries SURVIVAL ANALYSIS \enspace / \enspace MOUSE LONGEVITY}
+\hfill{\sffamily\small\color{slate}25 December 2026}\\[8pt]
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+Where do the extra late-life days accrue\\[1pt]
+in mice assigned to rapamycin?\par}
+\vspace{6pt}
+\noindent{\sffamily\large\color{slate}A sensitivity analysis of 86 censored control lifespans}\par
+\smallskip\noindent{\bfseries Anton Standrik}\hfill
+{\small\href{https://orcid.org/0009-0004-3091-4951}{ORCID 0009-0004-3091-4951}}
+\par\medskip\hrule
+\topic{Abstract}
+How much of a late-life survival contrast must be assigned to pairs
+in which only one mouse reaches the specified age?
+We study 832 female mice assigned to continuous rapamycin and 1,128 concurrent female
+controls in four cohorts of the US National Institute on Aging Interventions
+Testing Program. We measure days lived in the 150 days following a
+site-specific age at 90\% mortality in other control cohorts. Every censored
+animal receives a single possible event time, including when it contributes
+to several reference ages. We allow all pairings of the empirical outcome
+distributions within each comparison.
+
+The empirical gain ranges from about 13.98 to 40.68 days per original mouse.
+Under whole-day completions the smallest signed contribution from single-entry pairs
+is 47.86\% of the gain, or 48.20\% if each dose must face the full control
+distribution. A contribution at or below half requires at least
+\textbf{80 of 86} censored concurrent controls to outlive their own
+thresholds. An explicit example attains this count under both rules.
+Allowing fractional days for unknown times reduces the count to 79.
+Even on the integer grid, shifting one fixed reference event by a day
+permits a pooled counterexample with 79 entrants.
+At 120 days a strict majority is guaranteed, as it is at 150 days if
+thirteen disjoint cohorts set the ages. A quantitative bound shows that
+the sharp ratio floors and critical counts persist when a common
+nondecreasing concave valuation of days may also be chosen.
+For ordinary linear days, even complete follow-up would leave the
+sign of the aggregate double-entry contribution undetermined.
+In a separate experiment in another cross, the 150-day mean contrast for continuous
+exposure stays positive for every half-split of controls used to learn
+and evaluate the threshold. The majority result does not transfer to
+every split.
+
+\topic{What the calculation answers}
+It tells us what the recorded lifespans can support under adverse missing
+outcomes and unknown pairings. It cannot identify which individual mouse
+benefited, when the drug acted, or whether it changed biological repair.
+Sampling uncertainty is assessed separately under explicit dependence
+assumptions.
+
+\topic{Reading the result}
+Every whole-day exception in the original design requires at
+least 80 entrants among 86 censored controls. An admissible calendar
+achieves that number. We do not know how many actually lived that long. See Section~\ref{sec:layer} for proofs,
+Section~\ref{sec:ai} for code and AI use, and \hyperref[sec:power]{Supplement G1}
+for fixed power scores.
+
+\input{evidence}
+\input{allocation}
+\input{context}
+\input{archive}
+\input{windows}
+\input{eligibility}
+\input{literature}
+\input{prior}
+\input{methods}
+\input{projection}
+\input{witness}
+\input{audit}
+\input{disclosure}
+\input{references}
+\input{verification/power}
+\end{document}

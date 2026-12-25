@@ -1,0 +1,45 @@
+\subpage{Margins at the change of sign}\label{sec:adjacent}
+For the separate thirteen-year reference, the calculated minimum
+in the projected problem is an infimum even with real completions.
+For an unmarked day $k$ take $q=k$, and for $k^-$ take
+$q=k-\epsilon$. A marked day is strictly above the earliest possible
+integer cut. Assign each missing reference time $\max(c,q)$.
+The fixed events before $q$ have insufficient mass, and at $q$ the
+eligible removals suffice. Place short missing control entrants at
+$q+\epsilon$, other missing controls late and missing active animals
+at the indicated extremes. As $\epsilon$ decreases to zero the tagged
+scores approach the box values. Reference and scoring records are
+disjoint, so all four cells can realize the construction together.
+
+\begin{table}[ht]
+\tbl
+\caption{Margins in days for $2U-D$ near each transition. The positive
+column gives a lower bound, and the negative column gives a feasible
+value. Entries are rounded to five decimals. The tests use exact signs.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Missing times & Doses & Years & $H_*$ & At $H_*-1$ & At $H_*$\\
+\midrule
+\inputtable{boundary.tex}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\topic{A second check on the changing denominator}
+The weakest lower bound in Section~\ref{sec:gate} comes from allowing
+all real completion times and varying the twelve eligibility cutoffs.
+For distinct ordered threshold codes $i$ before $j$, let $R_i^+$ and
+$R_j^-$ be the after- and before-requirements from fixed events alone.
+Let $\mathcal G_{-ij}$ be the subset sums of missing control weights
+from the other fifteen cohorts in that site. Necessarily
+\[
+ \mathcal G_{-ij}\ \cap\ [R_i^+-m_jw_j,\ R_j^-)\ne\varnothing .
+\]
+Indeed, take the missing mass outside those two cohorts at the earlier
+true cut. The excluded cohort $j$ can supply at most $m_jw_j$ there,
+and the remaining mass is already present strictly before the later cut.
+Apply the same test with the indices reversed for the opposite order.
+This gives a conservative lower bound of $0.1071$ days for $2U-D$ in
+the weakest case. Recomputing without replicated active records, by
+enumerating subsets of their original weights, gives the same prices.
+

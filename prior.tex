@@ -1,0 +1,44 @@
+\subpage{The fixed-law step as a classical greedy problem}\label{sec:greedy}
+Here we make the overlap with earlier results explicit. Hold the entry
+distributions fixed and give each entrant record its own label.
+The two sets of labels are disjoint. Let $\mu_X,\mu_Y$ be the corresponding
+entrant submeasures of total mass $p,s$.
+
+\topic{A selection of mass $s$}
+In every pair whose control enters, select the active record if it
+also enters and otherwise select the control record. The selected
+mass $\nu$ obeys
+\[
+ 0\le\nu\le\mu_X+\mu_Y,\qquad \nu(\Omega)=s,\qquad
+ \nu(\Omega_Y)\le1-p .
+\]
+Conversely these restrictions suffice. Pair the selected active mass
+with the unselected entering controls, the selected controls with
+active-group non-entrants, and the remaining active entrants with
+control non-entrants. The two selected parts sum to $s$, and the quota
+ensures enough non-entrants on both sides. Fill any residual zeros.
+The resulting net single-entry score equals $\int g\,d\mu_X-\int g\,d\nu$.
+
+Maximize the selected value by taking the largest scores first subject
+to the control quota. This is the greedy algorithm for the truncated
+rank function
+\[
+ E\ \longmapsto\ \min\{s,\mu_X(E)+\min(\mu_Y(E),1-p)\}.
+\]
+It is a special case of Edmonds' polymatroid result
+\cite{edmonds,bach}. At a layer $t$ the selected tail mass is
+$\min\{s,A_t+\min(B_t,1-p)\}$. Subtraction from $A_t$ gives
+\eqref{eq:layer} for every layer at once. This argument also explains
+why a price bound that drops the quota need not be sharp.
+
+\topic{A binary layer already in the literature}
+Reverse the arms in Semenova et al.\ \cite{semenova},
+Corollary 5.2, equation (5.35). At a fixed overlap $k$, substitute
+$s-B_t$ for the mass selected with zero binary outcome on the first
+side and $A_t$ for the mass with outcome one on the second.
+Their lower total is $(k-s+B_t)_+-\min(k,A_t)$.
+Adding $A_t-B_t$ gives exactly $(A_t-k)_+-\min(B_t,s-k)$.
+Their Corollary 5.3 also treats discrete outcomes. We use the formula
+as a tool. The subsequent unknown dates and their repeated use to
+choose thresholds are additional constraints.
+

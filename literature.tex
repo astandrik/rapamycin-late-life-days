@@ -1,0 +1,60 @@
+\page{What is established and what is specific here}\label{sec:prior}
+\topic{Survival and age}
+Rapamycin's association with survival in these experiments is well
+documented \cite{harrison,miller11,miller14,strong}. Wang et al.\
+\cite{wang} and Gao et al.\ \cite{gao} developed tests for differences in
+distribution tails. Gao et al.\ already use a threshold-weighted lifetime.
+Jiang et al.\ \cite{tep} study time-varying mortality contrasts, including
+times after 90\% mortality. Our mean at fixed ages is exactly a window
+mean survival time \cite{wmst}. Historical variation among ITP controls
+is itself a subject of study \cite{maeyens,bouvet}.
+
+\topic{Decomposition and pairing}
+The algebra of extensive and intensive margins predates this analysis
+\cite{staub}. In particular, the two switching terms in equations
+(11)--(12) of Hersche and Moor \cite{hm} add to the analogue of $U$,
+and their equation (13) corresponds to $K$. We use this algebra for
+empirical pairings, with no causal interpretation. Unknown survivor
+overlap and trimming of marginal outcomes are established tools
+\cite{zr,imai,lee,vrw,ccy}. Conditional selection monotonicity
+also yields sharp stratum bounds \cite{heiler}. We impose no such
+restriction on entry. The SIRT6 analysis \cite{sirt} (Appendices A, B and E) already treats fixed-age survivor
+trimming, unnormalized joint contributions, simultaneous tail choices
+and budgets for changing whole records. Its conditional analysis uses the same
+fixed-overlap numerator, with the arms reversed for maximization here.
+The two studies differ in the role of time. Here a change to one
+control date may reclassify records in three other cohorts.
+Our layer formula makes optimization over overlap explicit.
+For a prescribed overlap, Proposition 2.1 and equation (2.8) of
+Semenova et al.\ \cite{semenova} give $-\max K$ by choosing coefficients
+$(-1,1)$. Their Proposition 2.2 gives convexity in the overlap. Our
+minimum is $D$ plus the minimum of that profile. Their subsequent ratio
+uses the always-selected mass in its denominator. We claim no priority
+for trimming, layer integration or the decomposition. The next section
+also derives simultaneous optimality from a classical greedy algorithm.
+
+\topic{Tipping points}
+Bounds under incomplete follow-up have long been studied \cite{pet}.
+Liublinska and Rubin \cite{lr} count unobserved successes. Lipkovich
+et al.\ \cite{lip} study sensitivity to censoring in time-to-event
+analyses. FRITS \cite{frits} varies the handling of censored subjects to
+study changes of statistical conclusions. Our target is an inequality
+between two signed components. Even the binary outcome being counted
+depends on other missing dates.
+
+\topic{The contribution}
+At fixed dates this is a finite transport problem \cite{gq,jls}.
+We join three constraints. A single event time per control determines
+several ages, those ages determine both scores and entry indicators, and
+each admissible pairing allocates the gain. A calculation that gives a
+fresh copy of every record to every use finds a pooled minimum of
+46.07\% and a counterexample with 74 entrants. Enforcing one calendar
+raises these to 47.86\% and 80. To check the first calculation, any
+integer cut in a cell's bracket is realizable in isolation by assigning
+missing reference dates at the later of that cut and the removal day.
+Minimize the cell costs independently at the proposed slope, or tabulate
+them by early counts and minimize their sum at each total count. We give a finite certificate for that
+difference, and a separate reduction for real-valued completions. We have
+not established priority over every algorithm for partially observed
+outcomes.
+

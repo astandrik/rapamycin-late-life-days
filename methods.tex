@@ -1,0 +1,150 @@
+\page{One pairing minimizes every layer}\label{sec:layer}
+First fix the marginal distributions. To accommodate rounding later,
+allow an entrant to have zero days, but keep its entry tag.
+A non-entrant always has zero days. Write $p,s$ for the entry masses,
+$A_t=\Prb(X>t)$ and $B_t=\Prb(Y>t)$. In the tagged version all indicators
+in $U$ and $K$ use the tags.
+
+\begin{theorem}[Simultaneous layer bound]\label{thm:layer}
+Given two laws of finite support on tagged outcomes $(I,w)$ with
+$I\in\{0,1\}$, $0\le w\le H$ and $I=0\Rightarrow w=0$, one pairing
+minimizes
+$\E[g(X)\ind_{\{\text{control out}\}}-g(Y)\ind_{\{\text{active out}\}}]$
+for every common nondecreasing $g$ with $g(0)=0$. For integer scores,
+integer cap $H$ and $g(x)=x$, the minimum is
+\begin{equation}\label{eq:layer}
+ \sum_{t=0}^{H-1}\max\{-B_t,\ A_t-s,\ p-1\}.
+\end{equation}
+For real scores use the integral on $[0,H]$.
+\end{theorem}
+\begin{proof}
+At layer $t$, count the mass above $t$ paired with a non-entrant,
+active minus control. This is at least $-B_t$ and at least $p-1$.
+Let $a$ count active values above $t$ paired with a control entrant,
+and $b$ count controls above $t$ paired with an active non-entrant.
+These are disjoint control masses, so $A_t-a-b\ge A_t-s$.
+
+For overlap $k\in[L,\min(p,s)]$, $L=\max(0,p+s-1)$, put the largest
+$k$ mass of active entrants with the smallest $k$ of control entrants.
+Send remaining entrants to non-entrants and fill the rest with two
+non-entrants. The layer contribution is then
+\[
+ (A_t-k)_+-\min(B_t,s-k).
+\]
+Rank active entrants down and control entrants up. Let $r_0$ be the
+mass of aligned ranks where the first value is strictly larger. Their
+difference is nonincreasing. At ranks below both $A_t$ and $s-B_t$
+the first value exceeds $t$ and the second does not. At ranks above
+both, the reverse weak ordering holds. Consequently $r_0$ is between
+$A_t$ and $s-B_t$ for every $t$, allowing either order.
+Substitution of $k=\max(L,r_0)$ gives the layer maximum in
+\eqref{eq:layer}, even if $L$ binds. Atoms may be split.
+
+On finite support every such $g$ is a nonnegative combination of
+upper layers. The same pairing therefore works for all of them.
+\end{proof}
+
+\noindent For several doses with the same control law, pooling replaces
+the average of maxima by a maximum of averages. Equality holds exactly
+when every layer of positive weight in $g$ has a common maximizing
+term across all positive-weight doses. The individual slacks against a term maximizing the average are
+nonnegative and must all vanish.
+
+\subpage{An exact cell calculation}\label{sec:boxes}
+Fix an age $q$ and a slope $0<r<1$. Minimize $U-rD$ within a cell.
+Of $m$ removed controls let $z$ be non-entrants. The other $m-z$
+are entrants whose ordered scores have lower bounds
+$b_1\le\cdots\le b_{m-z}$ and common upper bound $H$.
+Temporarily drop other restrictions on these scores. Allow every
+missing active duration in $[0,H]$. All index removals precede the
+earliest admissible thresholds. This enlarged set is a \emph{rank box}.
+
+\begin{lemma}[Endpoints and a prefix]\label{lem:prefix}
+Suppose the missing control rows have equal masses and a common upper
+bound $H$, partners are unrestricted within each comparison, and each
+missing active row can take non-entry or $H$. An optimum uses only
+these two active choices.
+For some $\ell$, the first $\ell$ missing control entrants take their
+lower bounds and all others take $H$. This applies when all three dose
+comparisons share the same control scores.
+\end{lemma}
+\begin{proof}
+Fix the pairings. Each missing active value has a linear objective on
+entry. A negative coefficient favors $H$. Otherwise use non-entry,
+which can only improve on the zero-duration entry limit by subtracting
+the paired control days. Each missing control entrant also has a linear
+objective, with coefficient summed over its incidences across doses.
+A negative coefficient favors $H$, a nonnegative one its floor.
+If an earlier rank takes $H$ and a later one its floor, exchange the
+two columns of partner masses in every dose. Put the nonnegative
+coefficient at the earlier floor and use $H$ at the later position.
+The loss cannot rise. This exchange is valid because equal-mass controls
+can be labeled by their floors. Any list satisfying its labeled floors
+still satisfies the ordered floors after sorting. Iteration gives the prefix.
+\end{proof}
+
+\topic{Two active counts per dose}
+For a control prefix calculate $B_t,s$. In a dose of size $n$ use
+$A_t^0,p^0$ with missing active records initially out. Sending $k$ to
+the cap adds $k/n$ at every layer and to entry mass. Up to a constant,
+the objective becomes
+\[
+ \sum_{t=0}^{H-1}\left(B_t+\max\{A_t^0-s,p^0-1\}+k/n\right)_+
+ -rHk/n .
+\]
+The constants inside the positive parts decrease weakly with $t$.
+The slope in $k/n$ rises by one at each breakpoint, counting ties.
+The breakpoint indexed by $t=\lfloor rH\rfloor$ (starting at zero)
+is therefore a real minimizer before clipping. Test its two neighboring
+integers in $k$, clipped to the allowed interval. Integral $rH$ may
+produce a flat minimum. Take the least cost over all prefixes.
+
+\subpage{Linking the four ages within each site}\label{sec:joint}
+Sum the four cell costs, deferring division by 12. Let $w_i=1/n_i$ be
+the weight of each control row in cohort $i$. Write $m_i$ for the number
+removed. Let $C(t)$ be the sum, across all 17 cohorts, of the weights of
+removed controls completed by $t$, and put
+\[
+ R_i(t)=14.4-\sum_{j\ne i}w_j\#\{\,\text{fixed control events in }j
+                         \text{ by }t\,\}.
+\]
+Let $z_i$ count removals in $i$ completed by their own threshold $q_i$.
+On whole days, necessarily
+\begin{equation}\label{eq:thresholds}
+ C(q_i)\ge R_i(q_i)+z_iw_i,\qquad
+ C(q_i-1)<R_i(q_i-1)+z_iw_i .
+\end{equation}
+The second inequality is deliberately weak. Own removals ending on
+$q_i$ were absent just before it, so using $z_i$ on the right is safe.
+
+\begin{theorem}[Calendar exclusion]\label{thm:screen}
+The procedure below and in Section~\ref{sec:refine} excludes only
+infeasible branches or those whose slope cost is at least a given
+site bound. If three verified bounds sum to zero and feasible examples
+attain zero in total, the slope is the minimum of $U/D$.
+\end{theorem}
+
+\topic{Proof, first reductions}
+Bracket each $q_i$ by completing all reference removals at their earliest
+or very late dates. Sum independent cell minima, initially at $z_i=0$.
+For common unit floors these minima are nondecreasing in $z_i$.
+Changing a missing non-entrant control to a minimum entrant changes
+the cost by $-x+r$ with an active entrant of duration $x\ge1$, and
+by $-(1-r)$ with a non-entrant. Both changes are nonpositive. With
+tagged zero floors below, the changes are $-x$ and zero.
+
+Only the independent box costs require this monotonicity. We do not
+assume it for shared calendars. For $q_i<q_j$, reject $R_i(q_i)\ge R_j(q_j-1)+m_jw_j$ by monotonicity
+of $C$. Enumerate the $z$ still capable of improving the bound.
+Use the finite grid of subset sums of missing-row weights.
+At each distinct cut $t$, round the largest lower requirement
+in \eqref{eq:thresholds} up to the grid and the smallest strict upper
+requirement down to the largest grid point strictly below it.
+Take prefix maxima of the former, $L_t$, and suffix minima of the
+latter, $B_t^-$. Reject nonexistent grid points and $L_t>B_v^-$
+for consecutive cuts $t<v$.
+
+For $q_i<v$ at most $\lfloor (B_v^- -L_{q_i})/w_i\rfloor$ of the missing
+entrants of $i$ can end before $v$. All higher ranks have floor
+$\min(H,v-q_i)$. Keep the strongest floor per rank and test the box.
+

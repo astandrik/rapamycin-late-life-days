@@ -1,0 +1,229 @@
+\page{The comparison and its denominator}\label{sec:study}
+Two groups may differ at late ages because different fractions enter a
+window, because entrants spend different times there, or both. A comparison
+of the two surviving subsets changes the animals being compared. We ask
+a different question. Across \emph{all} ways of matching the two observed
+distributions, how much of the gain must come from pairs with a single
+entrant? Here and below, entry means survival strictly past an age.
+
+\topic{Historical records}
+We use the 17 cohort workbooks in the Mouse Phenome Database ITP1
+release from 2004 through 2021, with no 2008 workbook \cite{itp}. The
+sites are The Jackson Laboratory (TJL), the University of Michigan (UM)
+and the University of Texas Health Science Center at San Antonio (UT).
+Eligible arms are female UM-HET3 mice assigned to continuous single-agent
+rapamycin in the 2005, 2006, 2009 and 2015 cohorts
+\cite{harrison,miller11,miller14,strong}.
+We exclude combinations, alternating schedules and finite courses.
+The studies differed in start age, dose and pre-exposure conditions.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lclrr@{}}
+\toprule
+Cohort & Planned start & Selected groups in file & Active & Control\\
+\midrule
+2005 & 20 months & Rapa & 144 & 296\\
+2006 & 9 months & Rapa & 144 & 272\\
+2009 & 9 months & Rapa (three dose arms) & 408 & 280\\
+2015 & 20 months & Continuous high dose & 136 & 280\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent The denominator includes every selected animal, even those removed or
+dying before planned treatment. The 4,833 control records include 1,128 in
+the four index cohorts and 3,705 in the other thirteen. The workbooks mark
+72 of 832 assigned animals and 151 controls as removed, including 86 of
+the 1,128 concurrent controls. A death fixes its reported day. A removal
+at $c$ allows any finite integer day $T\ge c$ in the main analysis.
+The same completed day must be used everywhere. A completion represents
+a sensitivity scenario for a study endpoint that could have been recorded
+under continued follow-up. Reasons for removal vary.
+
+\topic{An age calibrated outside each comparison}
+Within one site, write $F_j$ for the empirical CDF of completed control
+times in year $j$. For index year $i$, define
+\[
+ q_i=\inf\{t:\textstyle\sum_{j\ne i}F_j(t)\ge 14.4\},\qquad
+ W(T,q_i)=\min\{150,(T-q_i)_+\}.
+\]
+The constant is $16\times 0.9$. Each reference year has equal weight.
+This is retrospective calibration and includes later cohorts. The age
+is unrelated to when dosing began. A control from 2006 helps define the
+ages for 2005, 2009 and 2015 and is itself scored at the 2006 age.
+The four contrasts within a site are therefore linked.
+
+\subpage{A positive late-window contrast}\label{sec:gain}
+Let $X=W(T_{\rm rap},q_i)$ and $Y=W(T_{\rm ctl},q_i)$ in each site-year.
+Throughout, $\E$ first averages within a cell and then equally across the
+12 cells. The three 2009 doses get equal weight. Their sample sizes are
+equal within each site. The total contrast $D=\E(X-Y)$ is measured in
+window days per original mouse.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/itp.pdf}
+\caption{Each range covers every allowed completion for that comparison.
+The two in rust include zero. The aggregate uses the same records across
+comparisons. The ranges describe missing outcomes, without sampling error.}
+\label{fig:itp}
+\end{figure}
+
+\noindent The Kaplan--Meier (KM) calculation gives 39.41 versus 6.19 days,
+a gain of 33.22. Estimated entry frequencies are 41.04\% and 8.93\%.
+For each reference year we form its own KM curve, process tied events
+before removals, then average the curves to find $q_i$ (1,079--1,104
+days). We sum the corresponding arm-specific survival estimates over
+$q_i,\ldots,q_i+149$. This benchmark relies on censoring assumptions.
+
+\begin{theorem}[Empirical days]\label{thm:days}
+Over all shared completions the attained extremes satisfy
+\[
+ 13.97737\simeq\frac{79438867}{5683392}\le D\le
+ \frac{115599365}{2841696}\simeq 40.67971 .
+\]
+Both endpoints also apply to real-valued completions of the missing times.
+\end{theorem}
+\noindent We give the finite calculation and the endpoint argument
+in Section~\ref{sec:days-proof}. Positivity permits a ratio without
+discarding adverse calendars.
+
+\subpage{When can the single-entry contribution fall to half?}\label{sec:main}
+A pairing is any joint law of $X,Y$ with the specified within-cell
+marginals. Its masses can be fractional. Each animal has one endpoint,
+regardless of the number of partners. Decompose $D=U+K$ with
+\[
+ U=\E\left[X\ind_{\{Y=0\}}-Y\ind_{\{X=0\}}\right],\qquad
+ K=\E\left[(X-Y)\ind_{\{X>0,\,Y>0\}}\right].
+\]
+In a pair with 30 days versus zero, $U$ receives $+30$. In a pair with
+zero versus 10, it receives $-10$. A 40 versus 15 pair contributes $+25$
+to $K$. Both terms are signed. The net ratio $U/D$ may exceed one
+if pairs with two entrants have a negative net contribution.
+
+\topic{Two possible comparisons in 2009}
+Pooling matches the equal mixture of the three doses to controls.
+The stricter rule matches each dose to the entire control distribution
+before averaging. It restricts pairings while keeping $D$ unchanged.
+All other years have a single selected arm. We use the word majority
+only for the signed inequality $2U>D$.
+
+\begin{table}[ht]
+\tbl
+\caption{Sharp lower ratios and minimum numbers of censored controls
+that must enter for \emph{some} pairing and calendar to have $2U\le D$.
+The last two columns optimize different counts.}
+\label{tab:main}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Missing times & Doses & Infimum $U/D$ & All 86 & TJL 64\\
+\midrule
+Whole days & Pooled & 47.8571\% & 80 & 58\\
+Whole days & Separate & 48.1986\% & 80 & 59\\
+Real times & Pooled & 47.4542\% & 79 & 57\\
+Real times & Separate & 47.8210\% & 79 & 58\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent Thus, on the day scale, if just seven of 86 removed concurrent
+controls end at or before their own thresholds, $U>D/2$ under either
+rule. With six such endings, the same set of dates admits ratios of
+49.7592\% and 49.9735\%, respectively. Achieving the count alone never
+forces the adverse conclusion.
+
+A ratio above one can occur even with nonnegative observations.
+For three equally weighted pairs $(0,0),(1,2),(3,0)$, the total gain
+is two, the single-entry gain is three and the double-entry gain is
+minus one before division by three. A percentage of signed days is
+therefore different from a percentage of animals.
+
+The last column counts only the 28 and 36 control removals at TJL in
+2006 and 2009, leaving all others unrestricted. Of the 128 controls
+with known events in those two cells, at most five cross even the earliest
+possible thresholds. The large count required in the missing group helps
+interpret the bound. Selection into removal precludes treating these two
+groups as exchangeable without further evidence.
+
+\subpage{A separate experiment and a different age scale}\label{sec:external}
+Baghdadi et al.\ \cite{bag} studied C3B6F1 mice. Their Table S2 lists
+52 control females, 51 on continuous exposure and 51 on an intermittent
+schedule. We use the listed ages as endpoints. The sheet has no censoring
+indicator. At the 12 original ITP KM ages, averaged within each mouse,
+the continuous contrast is $+17.39$ days. None of the 52 controls crosses
+even the lowest age. This is a poor setting for learning about pairs with
+two entrants.
+
+\topic{Calibrating locally}
+Use any 26 controls to learn a threshold and the other 26 to estimate
+control days. Keep the same active animals in every split. The threshold
+is the 24th ordered training age. In the ordered list of 52 controls,
+break ties by a fixed index. If the three largest training ranks are
+$j<b<c$, the other 23 training ranks come from below $j$. They all have
+zero window days. Consequently $\binom{29}{3}=3{,}654$ triples with weights
+$\binom{j-1}{23}$ cover $\binom{52}{26}=495{,}918{,}532{,}948{,}104$ splits.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/splits.pdf}
+\caption{Contrast at each of 24 attainable local ages. Filled and open marks
+give the smallest and largest values over splits at that age. A single
+open mark can cover the filled mark when the values coincide.}
+\label{fig:c3}
+\end{figure}
+
+\noindent The continuous contrast spans $+9.69$ to $+72.87$ days, with
+split-weighted mean $+63.58$. The intermittent range is $-9.21$ to
+$+50.06$, with 4,278 negative splits. Training on the 26 shortest-lived
+controls gives $q=810$. All validation controls then enter. The continuous
+contrast remains positive, while the smallest $U$ is $-26.47$ days.
+Even the sign of $U$ need not transfer.
+
+The 150-day qualification matters. With $H=120$, the continuous contrast
+is nonpositive in two splits. The same $q=810$ example gives
+$-851/1326$ days at 120 days and $12851/1326$ at 150 days.
+
+These splits measure sensitivity in one sample. They share animals
+and may split a cage. They provide neither independent trials nor a
+sampling distribution for the reported ITP count.
+
+
+\page{What survives a change in assumptions?}\label{sec:stress}
+\topic{Changing the historical comparisons}
+The lower endpoint on $D$ stays positive within each index year
+(16.91, 7.49, 12.60 and 18.92 days in chronological order).
+Pooling only TJL gives a lower endpoint of $-3.11$ days.
+Omitting one site gives at least $+7.25$ days. Dropping each of
+the 17 years from both roles gives a smallest lower endpoint of about
+$+12.44$ days.
+Retaining all four index years for scoring but only the other thirteen
+for reference gives $+16.63$ to $+40.08$ days.
+
+A new reference year can also change the answer. A recently reported
+long-lived TJL cohort motivates this check \cite{kor,maeyens}. If at least
+half of an additional year's controls at each site have events by day
+1,100, the smallest gain is approximately 7.51 days. Without any constraint on
+the added year, even its sign can change (Section~\ref{sec:days-proof}).
+This is a stress test, with no extra year added to the main data.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/robustness.pdf}
+\caption{Panel A shows gains in days. Points are KM estimates and lines
+are conservative completion ranges, sharp at 120 days and longer for the
+windows shown. Panel B shows lower limits in days from two methods at a nominal one-sided 95\% level under the same
+block assumptions.}
+\label{fig:stress}
+\end{figure}
+
+\topic{Sampling is a separate question}
+For a model with unknown independent blocks of size at most four,
+a product-based calculation gives $+2.25$ days as a lower limit for
+a fresh-draw mean at the original KM ages. A Hoeffding bound gives
+$-0.76$. The former changes to $-0.67$ at block size six. In the external
+series both calculations include zero at size five. Section~\ref{sec:sampling}
+specifies the target and dependence assumptions. None of these limits
+covers $U/D$, a tipping count, the choice of cohorts or the search over
+research questions.
+

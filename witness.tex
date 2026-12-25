@@ -1,0 +1,52 @@
+
+\subpage{Reproducing the certificates}\label{sec:witness}
+For separate doses we checked $G_s\ge g'_s$ at each site, where
+\begin{align*}
+ {g'}^{\rm day} &=(-21691/288,\ 1325921/24288,\ 1821847/157872),\\
+ {g'}^{\rm real}&=(-5443/72,\ 217539/4048,\ 1706173/157872).
+\end{align*}
+At TJL alone, six or more early endings improve its day bound by at
+least $9.2$. Seven or more improve the real bound by at least $11.1$.
+The resulting sums are $37091/2368080$ and $14791/296010$.
+These bounds apply in particular to early endings in the two selected
+TJL years. Each site check for at least $k$ endings covers every
+componentwise lower vector $v$ of four feasible counts summing to $k$,
+then allows arbitrary additional early endings. Every vector of sum
+at least $k$ dominates such a $v$.
+
+\topic{An explicit whole-day counterexample for both rules}
+Use day 1,600 for every removed control except those listed below.
+Repeated dates denote different records, assigned in the numerical
+extract's order. Put removed active records one day past removal except
+for three low-dose removals at TJL in 2009, assigned day 1,600.
+Dates beyond every relevant score cap are interchangeable here.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Site & Cohort & Exceptions for removed controls\\
+\midrule
+TJL & 2005, 2015 & 1,155 and 1,154 respectively\\
+TJL & 2006 & $2\times1142,\quad15\times1154$\\
+TJL & 2009 & $1135,\quad10\times1142$\\
+UM & 2004 & $7\times1107$\\
+UM & 2005, 2006 & 1,109 and 1,110 respectively\\
+UM & 2009, 2015 & $2\times1109$ and $1109$ respectively\\
+UT & 2005 & $4\times1091,\quad1096$\\
+UT & 2006, 2015 & $6\times1096$ and $4\times1096$ respectively\\
+UT & 2012 & 1,091\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent In chronological order the four ages at TJL are 1,154, 1,142, 1,134
+and 1,151 days. The ages at UM are 1,107, 1,109, 1,107 and 1,108 days.
+They are 1,094, 1,091, 1,096 and 1,091 days at UT.
+Six removed index controls end at or before their thresholds.
+Theorem~\ref{thm:layer} gives $D=21.4285$ and separate-dose
+$U=10.7086$ days. The ratio is $11065645/22143046$.
+This small gap below half is why comparisons use exact arithmetic.
+The files \file{pooled_break.csv} and \file{stratified_break.csv}
+give the two TJL examples, with exactly 58 and 59 of 64 entrants.
+

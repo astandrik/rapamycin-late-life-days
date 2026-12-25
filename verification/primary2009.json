@@ -1,0 +1,17 @@
+[
+  {
+    "file":"C2009.xlsx",
+    "url":"https://phenome.jax.org/getcurationfile?id=798&mode=download",
+    "sha256":"3e542f236b915bc1b312c8698309193abf39497b5c57c5c81eb5d06708ec5d20"
+  },
+  {
+    "file":"PMC4032600.2.xml",
+    "url":"https://pmc-oa-opendata.s3.amazonaws.com/PMC4032600.2/PMC4032600.2.xml",
+    "sha256":"16306095de89fa490170ceeb7d03f48bd8f794b8259e824f02f58dcf28b3cb54"
+  },
+  {
+    "file":"acel0013-0468-sd1.docx",
+    "url":"https://pmc-oa-opendata.s3.amazonaws.com/PMC4032600.2/acel0013-0468-sd1.docx",
+    "sha256":"1c1350edc3a9a2317a2adc11f991d4d31f66e59d44cfbb2b3a9f17eb252932c0"
+  }
+]

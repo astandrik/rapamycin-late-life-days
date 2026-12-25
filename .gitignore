@@ -1,0 +1,8 @@
+/inputs/itp.csv
+/inputs/c3.csv
+/figures/*.pdf
+*.log
+*.olean
+__pycache__/
+*.pyc
+.DS_Store

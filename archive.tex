@@ -1,0 +1,41 @@
+\subpage{Why the workbook version matters}\label{sec:version}
+We compared the 2009 archive with both the pooled table and the
+site-specific supplement of Miller et al.\ \cite{miller14}. The
+numbers enrolled agree for all eight pooled groups and all 24
+site-by-sex-by-arm groups. First-crossing Kaplan--Meier summaries
+of the archived dates reproduce 15 of 24 reported site medians and
+22 of 24 reported site ages at 90\% mortality. We used exact
+risk-set fractions, checked separately in R.
+
+For example, the published pooled age at 90\% mortality for control
+females is 1,159 days. The corresponding calculation on the archived
+rows gives 1,072. At UM, reported female medians for the three dose
+rows in increasing dose order are 1,157, 1,065 and 1,086 days.
+The archived estimates in that order are 1,065, 1,086 and 1,157.
+The two lists have the same values. This does not establish a cause
+or warrant relabeling individual animals. A permutation of entire dose
+groups leaves both of our symmetric dose rules unchanged.
+
+The paper describes animals still alive at the analysis date. Different
+follow-up dates or conventions may explain some discrepancies. We have
+not established why the summaries differ. Our results are about the
+identified workbook version, whose hash and source checks accompany
+the article. Its study-specific pooled percentile is not the age used
+for scoring our 2009 comparison. The latter excludes 2009 itself.
+
+\topic{Omitting 2009 completely}
+As a post hoc check, drop 2009 from every role. The nine remaining
+comparisons contain 424 active and 848 control animals. There are
+15 other reference years for each age, giving level 13.5 in the sum.
+At 150 days a scan of independent cut intervals encloses $D$ in
+$[5856701/355212,\ 48985279/1420848]$, about 16.49 to 34.48 days.
+
+For whole-day completions the site sums of $2U-D$ are bounded below
+by $-11.31$, $34.10$ and $-21.84$ in order. The aggregate bound is
+$19/180>0$. We used the three-year form of the exclusion test in
+Section~\ref{sec:independent}. With real completions an explicit
+calendar instead gives $2U-D=-1445981/35521200$ and $U/D$ about
+$49.913\%$ (\file{omit2009.py}). This contrast between time conventions
+concerns the majority criterion. The mean difference remains positive.
+The count out of 86 is meaningful only for the original analysis.
+

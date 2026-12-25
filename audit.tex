@@ -1,0 +1,213 @@
+\subpage{Checking the numerical proof}\label{sec:verify}
+The day-scale ratio witnesses in \file{inputs/candidate.csv} and
+\file{inputs/stratified.csv} give $D=20.6385$ and $21.2433$,
+respectively. Both day witnesses allow the stricter $T\ge c+1$ for every removed row.
+The first places all missing active scores at zero.
+The second places three low-dose TJL 2009 scores at the cap.
+The ratio is minimized jointly. In particular it would be incorrect to
+multiply a minimum ratio by the KM gain and call it an attained
+single-entry contribution.
+
+\topic{Limiting examples}
+The function \file{exception_times} in \file{code/real_days.py} gives
+each exceptional time as $d+c\epsilon$ with $d$ integral and
+$c\in\{-2,-1,0,1\}$. Others are fixed integers. For $0<\epsilon<1/4$
+the ordering of dates and their translates by $H$ cannot change.
+The selected thresholds and all durations are affine in $\epsilon$.
+So are the ranked costs, since ordering the two positive lists and
+comparing their values at the same threshold creates no further
+breakpoint. The program extrapolates $D$ and $U$ separately from
+$1/100$ and $1/200$, checks $1/1000$, and takes the ratio of the limits.
+For the count statements it uses actual dates with $\epsilon=1/1000$.
+The global separate-dose example has $U/D=0.499941$ to six decimals.
+
+\begin{table}[ht]
+\tbl
+\caption{Numerical proof obligations. Refinements are threshold-count
+profiles reaching the bin recursion. No unresolved profile remained.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Search & Refinements & Bin assignments & Open\\
+\midrule
+Day ratio, pooled & 21 & 7,973 & 0\\
+Day ratio, separate & 35 & 14,679 & 0\\
+Real ratio, pooled & 37 & 12,169 & 0\\
+Real ratio, separate & 56 & 21,279 & 0\\
+Day count inequalities & 1,905 & 229,905 & 0\\
+Real count inequalities & 3,981 & 371,993 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent Multiply by a common denominator for row masses, dose weights
+and the target quantile, then by the slope denominator. Test proposed
+lower bounds in this grid by excluding integer costs below their ceiling.
+Counts, branching diagnostics and exact fractions are in \file{results/}.
+The branch counts include attempted assignments rejected before descent
+and overlap between different lower-vector tests. They are not counts of
+different biological scenarios.
+
+\subpage{The endpoints and an extra reference cohort}\label{sec:days-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:days}]
+For each index cell, the earliest $q$ results from completing all reference
+removals at recorded ages. For the latest $q$, use only fixed events in
+the reference CDF numerators, retaining full denominators. These events
+suffice for 90\% in all 12 cells. At any given $q$ minimize $D$ by scoring
+the removed active animals as early as possible and removed controls at
+the cap. Reverse these choices to maximize it.
+
+The endpoint differences need not be monotone in $q$. Direct evaluation
+at all 394 integer positions across the 12 intervals puts every cell
+minimum at its latest age and every maximum at its earliest age.
+Between integers each envelope is affine, since all fixed endpoints
+and the cap are integers. The conclusions therefore apply to real ages.
+One calendar with all missing controls very late and active removals
+early realizes every minimum. Reversing it realizes all maxima.
+\end{proof}
+
+\topic{Stress test of the fixed event days}
+For the example in Section~\ref{sec:missing}, start from
+Section~\ref{sec:witness}'s whole-day table, put every active removal
+early, and change the TJL control exceptions in 2006 to
+$3\times1142,1143,14\times1154$ and in 2009 to $1135,8\times1142$.
+With these same completions the original and shifted ratios are
+$119720251/239399765$ and $119585149/239284397$. This gives an example
+at 79 without claiming a minimum for perturbed data.
+
+More generally, allow each known event to move by at most one day.
+Keep removal days and membership fixed. Each age bracket expands by
+at most one day at each end by monotonicity of weighted order statistics.
+Set fixed active events one day earlier and fixed controls one day later.
+Place every active removal early and every control removal late. Scanning
+these larger brackets again puts every cell minimum at its right endpoint.
+The common schedule attains $38063123/2841696$ days, about $13.39$.
+
+\topic{An additional reference year}
+Consider adding a distribution at each site with at least mass $\alpha$
+by day 1,100. Write $R(t)$ here for the sum of the original 16 reference
+CDFs using only known events in the numerators. Define
+$t(a)=\inf\{t:R(t)\ge a\}$, allowing infinity. The new level is $15.3$.
+The latest cut is bounded by
+\[
+ \min\big\{t(15.3),\ \max(1100,t(15.3-\alpha))\big\}.
+\]
+The earliest possible cut uses immediate control completions and level
+14.3 on the original years. Scan the cell envelopes between these
+limits. Past the last known event the adverse envelope is constant.
+A common witness places all removed controls at day 2,000, all active
+removals early, and the added cohort's mass at 1,100 and 1,700 with
+weights $\alpha$ and $1-\alpha$.
+
+At $\alpha=1/2$ the minimum is $28451893/3788928$ days. With no
+constraint, the witness gives $-3.82$ days. Over arbitrary added CDFs,
+the smallest common requirement guaranteeing $D>0$ is
+$\alpha_*=1704363/9209200\simeq0.18507$.
+The lower envelope there is $+0.02845$ days. The preceding
+breakpoint gives $-0.01157$ by the witness, which persists up to
+$\alpha_*$ from below. Breakpoints are the residuals $15.3-R(t)$
+at and after the anchor. A fixed new sample size may restrict the
+possible weights. In the 51 original control cells the smallest known
+event fraction by 1,100 is $59/96$.
+
+\input{path}
+\input{adjacent}
+\input{independent}
+\input{plans}
+\input{valuation}
+\input{interpolation}
+\input{increment}
+\page{A conditional sampling calculation}\label{sec:sampling}
+Condition on the thirteen non-index reference years and use their KM
+ages $q^*$ (1,103, 1,097 and 1,079). Conditional on those reference
+records assume that the 1,960 latent index event times fall in a fixed,
+unknown partition into independent blocks of at most $m$ animals,
+with arbitrary dependence within blocks. Individual laws may differ. Let $s_i=\pm1$, $w_i>0$ be the sign and weight of a record.
+Each side sums to weight one. For a cell with $d$ active doses and
+$n$ animals in a dose the active weight is $1/(12dn)$, and the control
+weight is $1/(12n_c)$.
+
+Let $T'_i$ have the conditional marginal law of a fresh event time
+given the reference series, independent of index data. At fixed ages
+define $\mu(q)=\sum_i s_iw_i\E W(T'_i,q_i)$. With $Z_i=W(T_i,q_i^*)/150$
+for the latent full observations put $\mu^*=\mu(q^*)$. For $a=160,320,\ldots,960$
+and $c=0,1/8,1/4,1/2$ consider
+\[
+ E_{a,c}(\theta)=
+  \exp\!\left(-\frac{a\theta}{150m}\right)
+  \prod_i\big[1+a s_iw_i(Z_i-c)\big]^{1/m}.
+\]
+All factors are nonnegative for these weights. In each block, pad with
+ones to $m$ factors and apply the arithmetic--geometric mean inequality.
+The expected block product to the power $1/m$ is thereby bounded by
+$1+(a/m)\sum_{\rm block}s_iw_i(\E Z_i-c)$, itself at most its exponential
+bound. Multiplication across independent blocks cancels the centers.
+Hence $\E E_{a,c}(\theta)\le1$ if $\mu^*\le\theta$. Substituting earliest
+active and latest control outcomes can only decrease this statistic.
+The argument is a special case of a dependence-graph product bound
+\cite{pelekis}, with factors related to bounded-mean betting \cite{bet}.
+
+Invert the arithmetic mean of the 24 statistics at threshold
+$1/\alpha$ using Markov's inequality. For fixed choices this yields a
+one-sided lower limit for $\mu^*$. To evaluate the same fresh-draw mean
+curves at the data-dependent 16-year KM ages $q$, subtract
+$\frac1{12}\sum_{\rm cells}|q-q^*|=7/3$ days. Both arm means move in
+the same direction by at most the age shift, so their difference needs
+only one penalty. This is a pathwise transfer to the marginal means
+evaluated at the selected ages. It does not condition index outcomes
+on those ages.
+
+The Hoeffding calculation subtracts
+$150\sqrt{m\sum_i w_i^2\log(1/\alpha)/2}$ from the adverse observed
+contrast of 19.4434 days and then applies the same penalty.
+The sum of squared block widths is bounded by $150^2 m\sum w_i^2$
+by Cauchy--Schwarz. See Janson \cite{janson} for concentration under
+partial dependence.
+
+\page{Interpretation, limitations and research record}\label{sec:record}
+\begin{table}[ht]
+\tbl
+\caption{Exploratory ITP lower limits in days, translated to the original
+KM ages. The last two columns vary the nominal product threshold.
+They do not adjust for the full search.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Block cap & Hoeffding 20 & Product 20 & Product 60 & Product 120\\
+\midrule
+\inputtable{blockrows.tex}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent A block cap of four is motivated by female cage sizes in the ITP
+literature \cite{miller14}. Cages, litters, changes of housing and
+shared site conditions need not satisfy this model \cite{arrive}.
+Baghdadi et al.\ describe three breeding cohorts and groups of five
+per cage \cite{bag}. Replacing the score by each mouse's average over
+the 12 transported ages and using a single exploratory factor
+$a=52,c=0$ yields a lower limit of $+5.06$ days at $m=1$ and $-29.51$
+at $m=5$ (threshold 20). Already at $m=2$ it is $-3.59$ days. The choice followed
+observation of zero control crossings. These are model sensitivities, not
+confirmatory tests.
+
+\topic{Interpretation}
+The data constrain how the gain can be allocated. They do not determine
+a counterfactual pairing. Survival to an age can reflect everything
+that happened before it. Two-entrant outcomes can still reflect earlier
+events. No age of action, recovery mechanism, human effect or dosing
+recommendation follows. The primary goal is a falsifiable statement
+about the information needed to remove a majority guarantee.
+
+\topic{Data and computation}
+The \href{https://github.com/astandrik/rapamycin-late-life-days}{companion software}
+includes source links, checksums, extraction code, examples and replay
+scripts. Lean checks the layer inequality, a common overlap on ranked
+arrays, the one-pair price inequality, finite-grid rounding identities
+and the implications of stipulated site bounds. Data extraction,
+enumeration and statistical assumptions are outside those formal checks.
+
+\topic{A fixed valuation of days}
+\hyperref[sec:power]{Supplement G1} asks what follows if we fix a
+power score in advance. For all positive exponents through $0.8$
+the signed single-entry contribution must exceed half of the gain.
+One fixed plan reverses that conclusion from $0.9386$ through $1$.
+The bounds leave an interval unresolved.

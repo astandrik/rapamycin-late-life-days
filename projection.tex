@@ -1,0 +1,153 @@
+\subpage{Refining the rank constraints}\label{sec:refine}
+\noindent\emph{Proof of Theorem~\ref{thm:screen}, continued.}
+Partition missing entrants by bins $[t,v)$ between successive cuts,
+ending with $[t,\infty)$. Enumerate the numbers $h_i$ assigned to this
+bin by cohort. On whole days an entrant requires $q_i+1<v$ in a finite
+bin. Let $P$ be the weight of previously assigned entrants, and put
+$J=\sum_i h_iw_i$.
+
+The remaining type of mass consists of removed controls from non-index
+cohorts and the $z_i$ non-entrants. Start with a lower bound $e=0$
+on this auxiliary mass. At the cut, update $e$ to the smallest subset
+sum of these rows at least
+\begin{equation}\label{eq:carry}
+ \max\left\{e,\ \sum_{q_i\le t}z_iw_i,\quad
+ L_t-P-\sum_{q_i<t} h_iw_i\right\}.
+\end{equation}
+The last term lets all eligible entrants in this bin help meet the cut.
+No entrant with own threshold $t$ can do so on day $t$. The first two
+terms use monotonicity and the mass already required to be out.
+If no such subset sum exists, reject the branch. For a finite bin also
+reject if $P+J+e>B_v^-$. At the last cut assign all remaining entrants.
+
+Before the update, we also check the strict requirement excluding the
+index cohort itself. The auxiliary mass from other cohorts strictly
+before $t=q_i$ is at least
+\[
+ \max\{e-z_iw_i,\ \textstyle\sum_{q_j<t}z_jw_j\}.
+\]
+Round this up on the auxiliary grid with $i$'s zero rows removed.
+Its sum with $P$ must be strictly below $R_i(t-1)$. This test accounts
+for the fact that a cohort is absent from its own reference.
+
+Each newly assigned rank receives floor $\max(1,t-q_i)$ and unassigned
+ranks get at least $\max(1,v-q_i)$ days, capped at $H$ and combined
+with the previous rank constraints. We retain the previous assignments
+on descent. Allowing every rank to reach $H$, even if assigned to an
+early bin, can only lower the minimum. Auxiliary grid masses need not
+identify a common subset from bin to bin. This too weakens the tests.
+
+Inductively, on the path of any real schedule of dates, earlier assigned
+rows are exactly those in the processed bins, the carry never exceeds
+their accompanying auxiliary mass, and each rank floor is at most
+its true score. These properties start with no assignments and zero
+carry. The updates just proved preserve them. Thus a feasible calendar
+is discarded only after its cost meets the target. A surviving leaf below target would leave the proof open.
+When none is left, summing the three bounds proves $U-rD\ge0$.
+Use $D>0$ and an attaining example to conclude.\hfill$\square$
+
+\input{attainment}
+\subpage{A finite test for real-valued completions}\label{sec:real}
+\begin{theorem}[Order-preserving reduction]\label{thm:real}
+Keep recorded events and the cap integral but allow arbitrary real
+completions. A uniform lower bound on the projected slope cost described
+below holds for every real calendar. The counted entry flags are preserved.
+\end{theorem}
+\begin{proof}
+Following common-shift digitization \cite{digital,knps},
+use one shift $V$ uniform on $[0,1)$ and map all dates and thresholds
+to $\rho(t)=\lfloor t+V\rfloor$. Keep the actual entry flags.
+Ordering is weakly preserved. A projected duration equals
+$\rho(\min(\max(T,q),q+H))-\rho(q)$ since $H$ is integral.
+Its expectation is $W(T,q)$. With flags fixed, the expected slope cost
+for a given pairing is exactly its original cost.
+
+For every time $u$, including all background removals, let $k=\rho(u)$.
+Encode $u$ by $k^-$ if $u<k$ and any index control at this site has a
+fixed event at $k$, and by $k$ otherwise. This common map preserves
+weak order under $k^-<k<(k+1)^-$. For each threshold code count missing
+mass with codes strictly below it for the before-test and at or below
+it for the after-test. A left-marked threshold counts fixed events at
+$k$ as entrants with zero projected score. When $q<k$ but no mark is used, no fixed index control is
+affected. Treating an active tie as out only lowers the cost. Missing
+entrants may have tagged zero duration. Dropping a missing active
+zero tag is also conservative.
+
+At a marked cut use $R_i(k-1)$ in both requirements of
+\eqref{eq:thresholds}. At an unmarked cut use $R_i(k)$ after and
+$R_i(k-1)$ before. These choices weaken the true requirements, if at
+all. If
+several cuts coalesce, the rank test for $i$ may subtract only the
+maximum of its own rounded lower requirement and those of \emph{strictly
+earlier} codes. A different threshold at the same code might already
+count positive rows of $i$. Differences of code days now give floors
+with minimum zero.
+
+A positive row is eligible in a finite bin if its own code precedes
+the next cut. For cuts sharing code $t$, let $d_i$ denote their individual
+after-requirements including $z_iw_i$. Start with
+$M=P+\sum_{q_i<t}h_iw_i$, using codes here. Visit tied cuts in increasing
+$d_i$. Require auxiliary mass at least $d_i-M$, then add $h_iw_i$ to $M$.
+In the true order each increment is an upper bound on additional mass
+available after that cut. An inversion cannot help since meeting the
+larger requirement first already suffices for the smaller and increments
+are nonnegative. The sorted order therefore gives a necessary bound.
+
+Use these requirements and $L_t-P-J$ in place of the last term of
+\eqref{eq:carry}, keeping the first two and the strict before-test.
+The same enumeration now bounds every projection. Take expectations.
+\end{proof}
+
+\topic{A check at tied codes}
+At UM one limiting example has cuts 1107.998 and 1107.999. For $V=1/2$
+they share code $1108^-$. In units of $1/96$ the earlier cut requires
+about 6.174, the combined code 6.800, and the strict next upper grid
+limit is about 7.399. Only the individual requirement leaves room for
+one more row. Subtracting the combined value would prune this example.
+
+\page{Sharp ratios and the seven-record condition}\label{sec:counts}
+\begin{theorem}[Sharp sensitivity results]\label{thm:result}
+For Section~\ref{sec:study}'s data, the whole-day minima of $U/D$ are
+\[
+ \frac{22453871}{46918570}\quad\text{and}\quad \frac{116384087}{241467872}
+\]
+for pooled and separate doses. The real-time infima are $27722242/58418897$
+and $57194167/119600554$. Neither is attained. The four count pairs
+in Table~\ref{tab:main} are sharp.
+\end{theorem}
+\begin{proof}[Computer-assisted proof]
+At each displayed slope, compute site costs from the attaining or
+limiting examples in Sections~\ref{sec:witness}--\ref{sec:verify}.
+The site sums add to zero. Strict sublevel searches by
+Theorems~\ref{thm:screen} and \ref{thm:real} leave no unresolved branch.
+On a positive interval of shifts near zero every threshold rounds down,
+so there are no left marks. The UM search restricted to those codes
+excludes even equality with its site bound in both real cases.
+The integer mass scale makes this a one-unit stronger test.
+Every actual calendar therefore has strictly positive expected
+residual at the quoted real slope.
+
+For counts let $G_s$ be the \emph{sum} over the four cells at site $s$
+of $2U-D$ before averaging. Let $k_s$ count removed index controls there
+ending at or before their own cut. The pooled searches certify
+\[
+ G_s\ \ge\ g_s+1.67\min(k_s,b)-\delta\,\ind_{\{s=\mathrm{UT}\}},
+\]
+with $(b,\delta)=(7,1)$ on whole days and $(8,0.74)$ on real times.
+For $k_s=0$ we verify $G_s\ge g_s$ without slack.
+Site constants in order TJL, UM, UT are
+\begin{align*}
+ g^{\rm day} &=(-7291/96,\ 435499/8096,\ 26283/2288),\\
+ g^{\rm real}&=(-305/4,\ 214099/4048,\ 565951/52624).
+\end{align*}
+The slope 1.67 and slack are rational certificate parameters selected
+to make these tests short. They carry no fitted biological meaning.
+If $\sum k_s\ge b$, the respective sums of the bounds are at least
+$10499/493350$ and $9661/657800$, both strictly positive.
+Pooling contains every separate-dose plan. Examples at $b-1$ establish
+sharpness for both dose rules.
+
+The same pooled result also limits early endings in the two TJL cells
+alone. The stronger separate-dose inequality and explicit examples
+are given next.
+\end{proof}

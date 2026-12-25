@@ -1,0 +1,92 @@
+\subpage{Which valuations of a day are most adverse?}\label{sec:values}
+A later day in the window may be given less weight than an earlier
+one. Let $g$ be any common finite nondecreasing concave function on
+$[0,150]$ with $g(0)=0$ and $g(150)>0$. Replace both scores by
+$g(X),g(Y)$, leaving entry flags unchanged. Define
+\[
+ \Delta_g=g(120)-\tfrac45g(150),\qquad
+ c_G=\frac{84691}{1033344},\qquad c_D=\frac{49551389}{3788928}.
+\]
+The following statement concerns the original 16-year calibration.
+
+\begin{theorem}[Quantitative transfer]\label{thm:concave}
+Fix the dose rule, time convention and any nonempty restriction on
+the individual entry flags. For $0\le r\le 1/2$, suppose
+$2(U_{150}-rD_{150})\ge b$ for every allowed calendar and pairing.
+Then $D_g>0$ and
+\begin{equation}\label{eq:transfer}
+ 2(U_g-rD_g)\ \ge\
+ \frac{c_G+(1-2r)c_D}{24}\,\Delta_g
+ + \frac{b}{30}\bigl[g(150)-g(120)\bigr].
+\end{equation}
+In particular, with $r$ the relevant lower ratio in
+Theorem~\ref{thm:result}, each allowed scale satisfies
+\[
+ \frac{U_g}{D_g}\ \ge\
+ r+0.031\left(\frac{g(120)}{g(150)}-\frac45\right).
+\]
+Only a positive multiple of the linear score can have that same
+infimum $r$ over calendars and pairings. Allowing a choice of $g$
+does not reduce the minimum counts in Table~\ref{tab:main}.
+\end{theorem}
+
+\topic{Proof strategy}
+On the realized finite support, including 0 and 150, every such $g$
+is a nonnegative sum of $x\mapsto\min(x,h)$ with $0<h\le150$.
+Use the drops in successive secant slopes, taking the slope after 150
+to be zero. This familiar concave-order argument \cite{ssd} works even
+for a jump at zero. It is enough to prove \eqref{eq:transfer} for
+every real width, using a common calendar and pairing for the sum.
+
+For $0<h\le120$, Section~\ref{sec:direct} gives $G_h\ge c_Gh/120$.
+The independent cell lower bounds on $120D_h/h$ have minimum
+$158971783/11366784>c_D$ on the same integer range. They also transfer
+by opposite rounding, with zero for missing active times and the cap
+for missing controls. This proves the claim for these widths, since
+$\Delta_g=h/5$ and $2(U_h-rD_h)=G_h+(1-2r)D_h$.
+
+\subpage{A two-window certificate for the transfer}\label{sec:chord}
+\noindent\emph{Proof of Theorem~\ref{thm:concave}, continued.}
+Write $h=120+30\lambda$, $0\le\lambda\le1$. For any uncapped duration $x$
+the excess of $\min(x,h)$ over the chord joining the values at 120
+and 150 lies in
+\[
+ \big[0,\ (1-\lambda)(x-120)\ind_{\{120<x<150\}}\big].
+\]
+Let $P$ sum $(x-120)\ind_{\{120<x<150\}}$ over \emph{known} endpoints
+on both sides with their original weights.
+
+The site age brackets span at most 75 days. A removed index animal
+with duration between 120 and 150 is therefore beyond the last cut in
+its site. Its date can be moved to give 120 or 150 days without changing
+any threshold or entry flag. All index removals precede the earliest
+admissible cut. For the chosen $h$ and pairing, move that record to
+the endpoint minimizing its contribution to $2(U_h-rD_h)$, summing
+coefficients across doses first. Do this for every such record.
+It suffices to lower-bound the new objective. Only fixed dates can now
+produce nonzero chord deviations.
+
+\topic{Checking two inequalities}
+For the resulting calendar the absolute coefficient of each score
+in $G$ and in $D$ is at most its record weight. The check
+\file{chord.py} establishes $G_{120}-P\ge c_G$ and $D_{120}-P\ge c_D$.
+Use the rounding of Section~\ref{sec:direct} at width 120, including
+the right endpoint 150 in the projected penalty. A fixed duration
+strictly inside the interval rounds to adjacent values in $[120,150]$
+with its true mean. Elsewhere the penalty cannot be negative.
+
+At each projected cut take the best bound in \eqref{eq:single} over
+the observed scores in $[60,120]$ and both endpoints. Use zero
+and $-2a$ for missing active and control scores respectively. Only the UT cuts for 2005 and 2009 need the pairwise
+restriction from Section~\ref{sec:joint}. Before division by 12 the
+site lower sums for $G_{120}-P$ are
+$-8891/144,\ 110461/2208,\ 182255/14352$.
+For $D_{120}-P$ independent cuts suffice.
+
+It follows that $2(U_h-rD_h)$ is at least
+$(1-\lambda)[c_G+(1-2r)c_D]+\lambda b$.
+Here $\Delta_g=24(1-\lambda)$ for $g(x)=\min(x,h)$.
+The chord argument for $D$ alone gives
+$D_h\ge(1-\lambda)c_D+\lambda D_{\min,150}>0$.
+The finite representation proves \eqref{eq:transfer}.\hfill$\square$
+

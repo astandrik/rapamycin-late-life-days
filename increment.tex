@@ -1,0 +1,45 @@
+\subpage{Why the coefficient can be increased}\label{sec:increment}
+Two refinements give a quantitative version of the conclusion about
+linear scoring. Let $d=79438867/5683392$ be the original lower
+endpoint for $D_{150}$ and $\delta=\Delta_g/g(150)$.
+
+\topic{The normalized score gap}
+The same short-width and chord inequalities for $D$ alone yield
+\[
+ D_g\ \ge\ \frac{c_D}{24}\Delta_g+
+              \frac{d}{30}[g(150)-g(120)].
+\]
+Substitution and collection of the coefficients give
+\[
+ \frac{D_g}{g(150)}\ge
+ \frac{d}{150}+\frac{360401}{4561920}\,\delta .
+\]
+Equality with the original normalized lower endpoint is possible
+only on a linear scale. In this statement a normalized score measures
+value relative to that of a full window. It need not measure days.
+
+\topic{An upper bound valid for every common nondecreasing score}
+Write $\ell_i,u_i$ for the earliest and latest reference ages in one
+cell. At any positive score layer $z\le150$ a fixed record reaches
+duration $z$ if its event day exceeds $\lceil q_i+z\rceil-1$.
+This integer belongs to $[\ell_i,u_i+149]$. Define
+\[
+ M_i=\max_{t=\ell_i,\ldots,u_i+149}
+  \left\{\frac{n_{X,\,\mathrm{known}>t}+m_X}{n_X}
+                -\frac{n_{Y,\,\mathrm{known}>t}}{n_Y}\right\},
+\]
+where $m_X$ is the number removed in the active arm, pooling the
+equal-sized dose groups. Give every missing active record the layer
+and no missing control that layer. This is an upper bound under
+either dose rule. Sum the successive nonnegative increments of $g$
+on the finite support, including the endpoints, to obtain
+\[
+ \frac{D_g}{g(150)}\le M=\frac1{12}\sum_i M_i
+             =\frac{4220807}{11366784}.
+\]
+The code \file{value_bound.py} checks this by direct tail counts and
+cumulative updates. Applying \eqref{eq:transfer} with $b=0$ now gives
+the coefficient $[c_G+(1-2r)c_D]/(48M)$. Its smallest value across
+the four ratios is about $0.0310336$. We round down to $0.031$.
+We do not claim an optimal coefficient.
+
