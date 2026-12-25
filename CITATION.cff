@@ -17,3 +17,14 @@ keywords:
   - partial identification
   - sensitivity analysis
   - Lean 4
+doi: "10.5281/zenodo.25636218"
+references:
+  - type: article
+    title: "Where do the extra late-life days accrue in mice assigned to rapamycin?"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    doi: "10.83249/ppkz-7w29"
+    url: "https://www.alphaxiv.org/abs/2612.rapamycin-late-life-days"

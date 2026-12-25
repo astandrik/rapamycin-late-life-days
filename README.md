@@ -1,6 +1,8 @@
 # Rapamycin and late-life days in mice
 
-Analysis software and Lean proofs by [Anton Standrik](https://orcid.org/0009-0004-3091-4951) for *Where do the extra late-life days accrue in mice assigned to rapamycin?*, including **Supplement G1** on power scores.
+Analysis software and Lean proofs by [Anton Standrik](https://orcid.org/0009-0004-3091-4951) for [*Where do the extra late-life days accrue in mice assigned to rapamycin?*](https://www.alphaxiv.org/abs/2612.rapamycin-late-life-days), including **Supplement G1** on power scores.
+
+[Preprint DOI](https://doi.org/10.83249/ppkz-7w29) · [PDF with G1](https://www.alphaxiv.org/abs/2612.rapamycin-late-life-days.pdf) · [Software DOI, version 1.0.0](https://doi.org/10.5281/zenodo.25636218)
 
 [Reproduction guide](REPRODUCE.md) · [Data sources](DATA.md) · [Checks and limits](VERIFICATION.md) · [AI disclosure](NOTICE.md) · [MIT license](LICENSE)
 
